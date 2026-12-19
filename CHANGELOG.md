@@ -4,6 +4,9 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ## [Unreleased]
 
+### Added (Pilot offer)
+- Founding Client Pilot section (30 days of Standard Growth at half price, PKR 15,000 / USD 149, in exchange for a case study) with its own WhatsApp message and nav link.
+
 ### Added (Phase 1)
 - "Who we work with" section for the three launch industries: beauty & cosmetics, dental & aesthetic clinics, restaurants & cafes, each with an industry-specific WhatsApp inquiry.
 - Facebook page and email contact links (contact section, footer, structured data).

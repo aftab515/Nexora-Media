@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: 'Industries', id: 'industries' },
   { label: 'Showcase', id: 'showcase' },
   { label: 'Packages', id: 'packages' },
+  { label: 'Pilot Offer', id: 'pilot' },
   { label: 'Our System', id: 'system' },
   { label: 'Growth Planner', id: 'audit' },
   { label: 'Contact', id: 'contact' },

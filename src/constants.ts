@@ -15,6 +15,7 @@ export function whatsappLink(message: string): string {
 export const WHATSAPP_MESSAGES = {
   general: 'Hi Nexora Media! I would like to know more about your services.',
   freeAudit: 'Hi Nexora Media! I would like to request a manual review of my social media page.',
+  pilot: 'Hi Nexora Media! I would like to apply for the Founding Client Pilot (30 days at half price). My business is: ',
   industry: (industry: string) =>
     `Hi Nexora Media! I run a ${industry} business and would like to discuss social media marketing.`,
   package: (name: string, price: string) =>
