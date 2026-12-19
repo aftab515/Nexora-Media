@@ -5,6 +5,7 @@ import Contact from './components/Contact';
 import Services from './components/Services';
 import Industries from './components/Industries';
 import Pricing from './components/Pricing';
+import Pilot from './components/Pilot';
 import WhyNexora from './components/WhyNexora';
 import Showcase from './components/Showcase';
 import FAQ from './components/FAQ';
@@ -24,6 +25,7 @@ function App() {
         <Industries />
         <Showcase />
         <Pricing />
+        <Pilot />
         <WhyNexora />
         <AuditForm />
         <FAQ />
