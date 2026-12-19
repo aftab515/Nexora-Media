@@ -1,38 +1,34 @@
+// Official Nexora Media logo. Exported from the owner's master artwork
+// ("Nexora Media Luxury Brand Logo.png") with the background removed; the
+// artwork itself is not redrawn or recoloured. Replace these files with the
+// designer's vector export when it is available.
 export default function Logo({ light = false }: { light?: boolean }) {
-  const wordmark = light ? 'text-cream' : 'text-forest-700';
-  const swoosh = light ? '#C5A059' : '#4D6E3C';
+  if (light) {
+    // On dark green backgrounds the logo sits on an ivory panel so its
+    // original colours stay legible.
+    return (
+      <span className="inline-flex rounded-2xl bg-cream px-5 py-4">
+        <img
+          src="/brand/nexora-logo-full.webp"
+          alt="Nexora Media — Digital & Social Media Marketing Agency"
+          width={519}
+          height={400}
+          className="h-28 w-auto"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+    );
+  }
 
   return (
-    <span className="flex items-center gap-3">
-      <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect width="64" height="64" rx="16" fill="#1E3D20" />
-        <path
-          d="M16 46 L16 21 Q16 17 19 20 L45 42 Q48 45 48 41 L48 18"
-          stroke="#F8F8F5"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M40 9 A 22 22 0 0 1 56 27"
-          stroke={swoosh}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <circle cx="38" cy="9" r="3" fill="#C5A059" />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span className={`font-serif text-xl font-semibold tracking-wide ${wordmark}`}>
-          NEXORA
-        </span>
-        <span
-          className={`text-[11px] font-semibold tracking-widest2 ${
-            light ? 'text-gold-400' : 'text-sage-600'
-          }`}
-        >
-          MEDIA
-        </span>
-      </span>
-    </span>
+    <img
+      src="/brand/nexora-logo-lockup.webp"
+      alt="Nexora Media"
+      width={229}
+      height={160}
+      className="h-12 w-auto sm:h-14"
+      decoding="async"
+    />
   );
 }

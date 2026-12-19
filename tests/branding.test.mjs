@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // This is a guard against shipping third-party builder attribution in Nexora's
@@ -20,16 +20,21 @@ async function textAssets(directory) {
   return output;
 }
 
-test('built website has Nexora identity, Nexora favicon and no builder branding', async () => {
+test('built website has Nexora identity, official Nexora logo assets, SEO metadata and no builder branding', async () => {
   const html = await readFile('dist/index.html', 'utf8');
-  const icon = await readFile('dist/favicon.svg', 'utf8');
   assert.match(html, /<title>Nexora Media\s*\|/);
-  assert.match(html, /href="\/favicon\.svg"/);
-  assert.match(icon, /<svg[\s>]/);
-  assert.match(icon, /#1E3D20/i);
+  assert.match(html, /href="\/favicon-32\.png"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/nexoramediaofficial\.vercel\.app\/"/);
+  assert.match(html, /property="og:image" content="https:\/\/nexoramediaofficial\.vercel\.app\/brand\/og-image\.jpg"/);
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ld, 'structured data present');
+  assert.equal(JSON.parse(ld[1]).name, 'Nexora Media');
+  // Official logo assets ship with the build.
+  for (const asset of ['favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'brand/nexora-logo-lockup.webp', 'brand/nexora-logo-full.webp', 'brand/og-image.jpg', 'brand/icon-512.png', 'sitemap.xml']) {
+    assert.ok((await stat(join('dist', asset))).size > 0, 'missing ' + asset);
+  }
   const files = await textAssets('dist');
   assert.ok(files.some(file => file.endsWith('index.html')));
-  assert.ok(files.some(file => file.endsWith('favicon.svg')));
   for (const file of files) {
     assert.doesNotMatch(await readFile(file, 'utf8'), unwantedAttribution, 'Builder branding in: ' + file);
   }

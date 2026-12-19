@@ -9,6 +9,7 @@ import Showcase from './components/Showcase';
 import FAQ from './components/FAQ';
 import AuditForm from './components/AuditForm';
 import Footer, { FloatingWhatsApp } from './components/Footer';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <Analytics />
     </div>
   );
 }

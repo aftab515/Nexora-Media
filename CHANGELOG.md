@@ -2,6 +2,19 @@
 
 All substantive changes to the Nexora Media website are tracked in GitHub pull requests and tagged source releases.
 
+## [Unreleased]
+
+### Changed
+- Navbar, footer and favicon now use the official Nexora Media logo (exported from the owner's master artwork with its background removed) instead of the hand-built SVG mark.
+- Page title and descriptions now reflect Pakistan and international service.
+
+### Added
+- Canonical URL, 1200×630 social share image, Twitter large card, ProfessionalService structured data, sitemap.xml, web manifest and apple-touch icon.
+- Vercel Web Analytics component (collects data only once Web Analytics is enabled on the Vercel project) and a matching privacy notice line.
+
+### Security
+- Refreshed lockfile to resolve the cross-spawn (critical, dev-only) and minimatch (low) advisories.
+
 ## [0.1.0] — 2026-11-22 (pre-release source candidate)
 
 ### Added
