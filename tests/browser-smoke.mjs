@@ -16,6 +16,8 @@ try {
     assert.ok(await page.locator('header img[src="/brand/nexora-logo-lockup.webp"]').evaluate(img => img.complete && img.naturalWidth > 0), 'Official logo renders in the header');
     assert.equal(await page.locator('a[href*="bolt.new"], a[href*="stackblitz"], [src*="bolt.new"], [src*="stackblitz"]').count(), 0, 'No builder badge or builder link in the rendered DOM');
     assert.doesNotMatch(await page.locator('body').innerText(), /(?:powered\s+by\s+bolt|built\s+with\s+bolt)/i);
+    assert.equal(await page.locator('#industries article[data-industry]').count(), 3, 'Three launch industries');
+    assert.equal(await page.locator('a[href="https://www.facebook.com/nexoramedia792"]').count() > 0, true, 'Facebook link present');
     assert.equal(await page.locator('#showcase article').count(), 6);
     const conceptImages = await page.locator('#showcase article').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-concept-image')));
     assert.equal(conceptImages.length, 6);

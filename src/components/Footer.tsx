@@ -1,10 +1,11 @@
 import { MessageCircle } from 'lucide-react';
 import Logo from './Logo';
-import { whatsappLink, scrollToId, WHATSAPP_MESSAGES } from '../constants';
+import { whatsappLink, scrollToId, WHATSAPP_MESSAGES, INSTAGRAM_URL, FACEBOOK_URL, CONTACT_EMAIL } from '../constants';
 
 const QUICK_LINKS = [
   { label: 'About', id: 'about' },
   { label: 'Services', id: 'services' },
+  { label: 'Industries', id: 'industries' },
   { label: 'Showcase', id: 'showcase' },
   { label: 'Packages', id: 'packages' },
   { label: 'Our System', id: 'system' },
@@ -27,9 +28,13 @@ export default function Footer() {
             </p>
             <div className="gold-hairline mt-7 max-w-xs" aria-hidden="true" />
             <p className="mt-5 text-sm font-medium text-sage-100">
-              Faisalabad, Pakistan &bull; Serving Brands Nationwide &amp; Globally
+              Faisalabad, Pakistan &bull; Serving Brands Across Pakistan &amp; Worldwide
             </p>
-            <a className="mt-4 inline-block text-sm font-medium text-gold-400 underline" href="https://www.instagram.com/nexoramedia792/" target="_blank" rel="noopener noreferrer">Instagram @nexoramedia792</a>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-gold-400">
+              <a className="underline" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram @nexoramedia792</a>
+              <a className="underline" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </div>
           </div>
 
           <div>

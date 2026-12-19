@@ -27,3 +27,20 @@ This document transcribes the packages in `src/components/Pricing.tsx` from the 
 **Meta ad spend is separate and paid directly to Meta.** Outcomes and ROAS are not guaranteed. Final scope, availability, deliverables, production arrangements and contractual terms are agreed with each client.
 
 **Source of truth:** the current website `src/components/Pricing.tsx` is the actual interactive package catalog. This document must be reviewed when prices or deliverables change.
+
+
+## International (USD) pricing — set 19 December 2026
+
+PKR prices apply to clients in Pakistan; USD prices apply to clients outside Pakistan. Ad spend is always extra and paid directly to Meta.
+
+| Package | PKR / month | USD / month |
+|---|---|---|
+| Starter Presence | 7,000 | 79 |
+| Growth Starter | 10,000 | 99 |
+| Standard Growth | 30,000 | 299 |
+| Essential Reels | 15,000 | 199 |
+| Growth Reels | 20,000 | 279 |
+| Campaign Essentials (Meta Ads) | 25,000 | 249 |
+| Advanced Growth (Meta Ads) | 30,000 | 349 |
+
+Rationale: at about PKR 280 per USD (open market, December 2026) a straight conversion gives USD 25–107, which reads as low quality to international buyers. The USD tiers sit at roughly 2.5–3.5× conversion, still well under the international agency market (HeyOrca, October 2026: 31% of agencies charge under USD 1,000 per month, 49% charge USD 1,000–2,499).

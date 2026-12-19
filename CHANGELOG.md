@@ -4,6 +4,15 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ## [Unreleased]
 
+### Added (Phase 1)
+- "Who we work with" section for the three launch industries: beauty & cosmetics, dental & aesthetic clinics, restaurants & cafes, each with an industry-specific WhatsApp inquiry.
+- Facebook page and email contact links (contact section, footer, structured data).
+
+### Changed (Phase 1)
+- Social media management packages listed in ascending price order.
+- USD prices for international clients alongside PKR on every package.
+
+
 ### Changed
 - Navbar, footer and favicon now use the official Nexora Media logo (exported from the owner's master artwork with its background removed) instead of the hand-built SVG mark.
 - Page title and descriptions now reflect Pakistan and international service.
