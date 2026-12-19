@@ -1,0 +1,8 @@
+{
+  "name": "Nexora Media",
+  "short_name": "Nexora",
+  "icons": [{ "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "theme_color": "#263e32",
+  "background_color": "#F8F8F5",
+  "display": "browser"
+}

@@ -12,7 +12,8 @@ try {
     await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
     await page.locator('h1').waitFor();
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'), '/favicon.svg');
+    assert.equal(await page.locator('link[rel="icon"]').first().getAttribute('href'), '/favicon-32.png');
+    assert.ok(await page.locator('header img[src="/brand/nexora-logo-lockup.webp"]').evaluate(img => img.complete && img.naturalWidth > 0), 'Official logo renders in the header');
     assert.equal(await page.locator('a[href*="bolt.new"], a[href*="stackblitz"], [src*="bolt.new"], [src*="stackblitz"]').count(), 0, 'No builder badge or builder link in the rendered DOM');
     assert.doesNotMatch(await page.locator('body').innerText(), /(?:powered\s+by\s+bolt|built\s+with\s+bolt)/i);
     assert.equal(await page.locator('#showcase article').count(), 6);
