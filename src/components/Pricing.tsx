@@ -37,6 +37,16 @@ const CATALOGS: Catalog[] = [
         note: 'No Intro Posts • No Reels',
       },
       {
+        name: 'Growth Starter',
+        price: 'PKR 10,000 / Mo',
+        features: [
+          '5 Custom Branded Posters',
+          '1 Bonus Intro Video',
+          'Captions & Niche Hashtags',
+          'Scheduled Publishing',
+        ],
+      },
+      {
         name: 'Standard Growth',
         price: 'PKR 30,000 / Mo',
         popular: true,
@@ -45,16 +55,6 @@ const CATALOGS: Catalog[] = [
           '2 Video Reels Included',
           'Full Profile Optimization',
           'End-to-End Scheduling',
-        ],
-      },
-      {
-        name: 'Growth Starter',
-        price: 'PKR 10,000 / Mo',
-        features: [
-          '5 Custom Branded Posters',
-          '1 Bonus Intro Video',
-          'Captions & Niche Hashtags',
-          'Scheduled Publishing',
         ],
       },
     ],

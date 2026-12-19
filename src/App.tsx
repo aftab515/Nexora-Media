@@ -3,6 +3,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Contact from './components/Contact';
 import Services from './components/Services';
+import Industries from './components/Industries';
 import Pricing from './components/Pricing';
 import WhyNexora from './components/WhyNexora';
 import Showcase from './components/Showcase';
@@ -20,6 +21,7 @@ function App() {
         <Hero />
         <About />
         <Services />
+        <Industries />
         <Showcase />
         <Pricing />
         <WhyNexora />

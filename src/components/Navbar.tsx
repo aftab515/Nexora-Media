@@ -6,6 +6,7 @@ import { scrollToId } from '../constants';
 const NAV_LINKS = [
   { label: 'About', id: 'about' },
   { label: 'Services', id: 'services' },
+  { label: 'Industries', id: 'industries' },
   { label: 'Showcase', id: 'showcase' },
   { label: 'Packages', id: 'packages' },
   { label: 'Our System', id: 'system' },

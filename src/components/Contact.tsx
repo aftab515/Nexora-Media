@@ -1,6 +1,6 @@
-import { ArrowUpRight, Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import Reveal from './Reveal';
-import { whatsappLink, WHATSAPP_MESSAGES, WHATSAPP_DISPLAY } from '../constants';
+import { whatsappLink, WHATSAPP_MESSAGES, WHATSAPP_DISPLAY, INSTAGRAM_URL, FACEBOOK_URL, CONTACT_EMAIL } from '../constants';
 
 export default function Contact() {
   return (
@@ -20,9 +20,19 @@ export default function Contact() {
                 <span className="min-w-0"><span className="block text-xs text-sage-100">WhatsApp Business</span><span className="mt-1 block font-semibold">{WHATSAPP_DISPLAY}</span></span>
                 <ArrowUpRight size={18} className="ml-auto shrink-0" aria-hidden="true" />
               </a>
-              <a href="https://www.instagram.com/nexoramedia792/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-forest-500 p-5 transition-colors hover:border-gold-500">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-forest-500 p-5 transition-colors hover:border-gold-500">
                 <Instagram size={25} className="shrink-0 text-gold-400" aria-hidden="true" />
                 <span className="min-w-0"><span className="block text-xs text-sage-100">Instagram</span><span className="mt-1 block break-all font-semibold">@nexoramedia792</span></span>
+                <ArrowUpRight size={18} className="ml-auto shrink-0" aria-hidden="true" />
+              </a>
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-forest-500 p-5 transition-colors hover:border-gold-500">
+                <Facebook size={25} className="shrink-0 text-gold-400" aria-hidden="true" />
+                <span className="min-w-0"><span className="block text-xs text-sage-100">Facebook</span><span className="mt-1 block break-all font-semibold">Nexora Media</span></span>
+                <ArrowUpRight size={18} className="ml-auto shrink-0" aria-hidden="true" />
+              </a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-4 rounded-2xl border border-forest-500 p-5 transition-colors hover:border-gold-500">
+                <Mail size={25} className="shrink-0 text-gold-400" aria-hidden="true" />
+                <span className="min-w-0"><span className="block text-xs text-sage-100">Email</span><span className="mt-1 block break-all font-semibold">{CONTACT_EMAIL}</span></span>
                 <ArrowUpRight size={18} className="ml-auto shrink-0" aria-hidden="true" />
               </a>
               <div className="flex items-center gap-4 rounded-2xl border border-forest-500 p-5">
