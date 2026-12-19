@@ -10,6 +10,7 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ### Changed (Phase 1)
 - Social media management packages listed in ascending price order.
+- USD prices for international clients alongside PKR on every package.
 
 
 ### Changed

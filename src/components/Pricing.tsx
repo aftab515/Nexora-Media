@@ -7,6 +7,7 @@ import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
 type Package = {
   name: string;
   price: string;
+  usd: string;
   features: string[];
   popular?: boolean;
   note?: string;
@@ -29,6 +30,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Starter Presence',
         price: 'PKR 7,000 / Mo',
+        usd: 'USD 79 / Mo',
         features: [
           '4 Custom Branded Posters',
           'Captions & Hashtags',
@@ -39,6 +41,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Growth Starter',
         price: 'PKR 10,000 / Mo',
+        usd: 'USD 99 / Mo',
         features: [
           '5 Custom Branded Posters',
           '1 Bonus Intro Video',
@@ -49,6 +52,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Standard Growth',
         price: 'PKR 30,000 / Mo',
+        usd: 'USD 299 / Mo',
         popular: true,
         features: [
           '14 Custom Premium Posters',
@@ -67,6 +71,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Essential Reels',
         price: 'PKR 15,000 / Mo',
+        usd: 'USD 199 / Mo',
         features: [
           '4 Strategic Video Reels',
           'Scriptwriting & Hooks',
@@ -76,6 +81,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Growth Reels',
         price: 'PKR 20,000 / Mo',
+        usd: 'USD 279 / Mo',
         popular: true,
         features: [
           '6 Strategic Video Reels',
@@ -94,6 +100,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Campaign Essentials',
         price: 'PKR 25,000 / Mo',
+        usd: 'USD 249 / Mo',
         features: [
           'Up to 2 Active Ad Campaigns',
           'Audience Research',
@@ -103,6 +110,7 @@ const CATALOGS: Catalog[] = [
       {
         name: 'Advanced Growth',
         price: 'PKR 30,000 / Mo',
+        usd: 'USD 349 / Mo',
         popular: true,
         features: [
           'Up to 4 Active Ad Campaigns',
@@ -116,7 +124,7 @@ const CATALOGS: Catalog[] = [
 ];
 
 function PackageCard({ pkg }: { pkg: Package }) {
-  const { name, price, features, popular, note } = pkg;
+  const { name, price, usd, features, popular, note } = pkg;
 
   return (
     <article
@@ -143,6 +151,9 @@ function PackageCard({ pkg }: { pkg: Package }) {
         }`}
       >
         {price}
+      </p>
+      <p className={`mt-1 text-sm font-semibold ${popular ? 'text-sage-100' : 'text-forest-400'}`}>
+        {usd} <span className="font-normal">· international clients</span>
       </p>
 
       <div
@@ -173,7 +184,7 @@ function PackageCard({ pkg }: { pkg: Package }) {
       )}
 
       <a
-        href={whatsappLink(WHATSAPP_MESSAGES.package(name, price))}
+        href={whatsappLink(WHATSAPP_MESSAGES.package(name, `${price} / ${usd}`))}
         target="_blank"
         rel="noopener noreferrer"
         className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 ${
@@ -198,7 +209,7 @@ export default function Pricing() {
         <SectionHeading
           eyebrow="PACKAGES"
           title="Transparent Pricing, Clear Deliverables"
-          subtitle="Compare monthly deliverables. Confirm scope, content approvals and any additional costs before booking."
+          subtitle="Compare monthly deliverables. PKR prices apply to clients in Pakistan; USD prices apply to clients outside Pakistan. Confirm scope, content approvals and any additional costs before booking."
         />
 
         <Reveal delay={100}>
