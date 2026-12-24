@@ -2,7 +2,7 @@ import { Check, MessageCircle } from 'lucide-react';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import Strike from './Strike';
-import { localCurrency } from '../lib/currency';
+import { useLocalCurrency } from '../lib/currency';
 import { PILOT } from '../lib/packages';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
 
@@ -30,7 +30,7 @@ const PRICES = {
 };
 
 export default function Pilot() {
-  const currency = localCurrency();
+  const currency = useLocalCurrency();
   const here = PRICES[currency];
   const there = PRICES[currency === 'PKR' ? 'USD' : 'PKR'];
 

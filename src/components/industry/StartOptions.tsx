@@ -2,12 +2,12 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Reveal from '../Reveal';
 import SectionHeading from '../SectionHeading';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../../constants';
-import { localCurrency } from '../../lib/currency';
+import { useLocalCurrency } from '../../lib/currency';
 import { findPackage, PILOT } from '../../lib/packages';
 import type { IndustryContent } from '../../lib/industries';
 
 export default function StartOptions({ start, business }: { start: IndustryContent['start']; business: string }) {
-  const rupees = localCurrency() === 'PKR';
+  const rupees = useLocalCurrency() === 'PKR';
   const growth = findPackage('Standard Growth');
   const ads = findPackage('Campaign Essentials');
   const pick = (pkr: string, usd: string) => (rupees ? [pkr, usd] : [usd, pkr]).map((price) => price.replace(' / Mo', ''));

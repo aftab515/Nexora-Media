@@ -4,6 +4,13 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ## [Unreleased]
 
+### Added (Search)
+- Every page's text is now written into its HTML at build time (`scripts/prerender.mjs`). Before, search engines and link previews received an empty page until JavaScript ran.
+- Four new pages: `/social-media-management`, `/reels-production`, `/meta-ads-management` and `/social-media-marketing-faisalabad`, each with the package prices from `src/lib/packages.ts`.
+- Links to the service pages from the services section and the footer. Footer links are now real links.
+- Site name in structured data, shorter home page title and description, and all eight pages in the sitemap.
+- `tests/seo.test.mjs` checks titles, descriptions, canonical addresses, sitemap, links and prices on every build.
+
 ### Added (Industry pages)
 - Three new pages, each with its own address, title, description and share image: `/dental-clinic-marketing`, `/beauty-brand-marketing` and `/restaurant-marketing`.
 - Each page answers that industry's customer questions with sample posts, writes out a sample month of Standard Growth, and ends in a WhatsApp or email message the visitor builds with a few taps.

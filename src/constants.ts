@@ -18,6 +18,7 @@ export const WHATSAPP_MESSAGES = {
   pilot: 'Hi Nexora Media! I would like to apply for the Founding Client Pilot (30 days at half price). My business is: ',
   industry: (industry: string) =>
     `Hi Nexora Media! I run a ${industry} business and would like to discuss social media marketing.`,
+  service: (service: string) => `Hi Nexora Media! I would like to ask about ${service}.`,
   package: (name: string, price: string) =>
     `Hi Nexora Media! I'm interested in the ${name} (${price}) package.`,
 };
@@ -30,6 +31,16 @@ export const INDUSTRY_PAGES = [
 ] as const;
 
 export type IndustryId = (typeof INDUSTRY_PAGES)[number]['id'];
+
+/** The page written for each service, and one for the home city. */
+export const SERVICE_PAGES = [
+  { id: 'management', label: 'Social media management', href: '/social-media-management' },
+  { id: 'reels', label: 'Reels production', href: '/reels-production' },
+  { id: 'ads', label: 'Meta Ads management', href: '/meta-ads-management' },
+  { id: 'faisalabad', label: 'Marketing in Faisalabad', href: '/social-media-marketing-faisalabad' },
+] as const;
+
+export type ServiceId = (typeof SERVICE_PAGES)[number]['id'];
 
 /** Scrolls to a section, or opens the home page there when this page does not have it. */
 export function scrollToId(id: string) {

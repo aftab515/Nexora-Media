@@ -1,7 +1,16 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, useSyncExternalStore, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const onMotionChange = (update: () => void) => {
+  const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+  query.addEventListener('change', update);
+  return () => query.removeEventListener('change', update);
+};
+
+/** For rendering. The prerendered page assumes motion is welcome, as it cannot know. */
+export const useReducedMotion = () => useSyncExternalStore(onMotionChange, prefersReducedMotion, () => false);
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 

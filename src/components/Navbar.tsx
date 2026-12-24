@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
-import { scrollToId, INDUSTRY_PAGES, type IndustryId } from '../constants';
+import { scrollToId, INDUSTRY_PAGES, SERVICE_PAGES, type IndustryId, type ServiceId } from '../constants';
 import { prefersReducedMotion } from '../lib/motion';
 
 type NavLink = { label: string; id: string; href?: string };
@@ -24,6 +24,12 @@ const PAGE_LINKS: NavLink[] = [
   ...INDUSTRY_PAGES,
   { label: 'Packages', id: 'packages', href: '/#packages' },
   { label: 'Pilot Offer', id: 'pilot', href: '/#pilot' },
+  { label: 'Contact', id: 'contact' },
+];
+
+const SERVICE_LINKS: NavLink[] = [
+  { label: 'Home', id: 'home', href: '/' },
+  ...SERVICE_PAGES,
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -62,9 +68,9 @@ function NavItem({ link, go, current, className, style }: {
     : <button type="button" onClick={() => go(link.id)} {...shared}>{link.label}</button>;
 }
 
-export default function Navbar({ page }: { page?: IndustryId }) {
+export default function Navbar({ page }: { page?: IndustryId | ServiceId }) {
   const [open, setOpen] = useState(false);
-  const links = page ? PAGE_LINKS : HOME_LINKS;
+  const links = !page ? HOME_LINKS : SERVICE_PAGES.some(({ id }) => id === page) ? SERVICE_LINKS : PAGE_LINKS;
   const section = useCurrentSection(links);
   const current = section || page || '';
   const list = useRef<HTMLUListElement>(null);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Heart, MessageCircle, Pause, Play, Send } from 'lucide-react';
-import { prefersReducedMotion, useInView } from '../lib/motion';
+import { prefersReducedMotion, useInView, useReducedMotion } from '../lib/motion';
 
 const CARDS = [
   'pizza-restaurant',
@@ -27,7 +27,9 @@ export default function Orbit() {
   const phone = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const onScreen = useInView(stage);
-  const [paused, setPaused] = useState(prefersReducedMotion);
+  const reducedMotion = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const paused = choice ?? reducedMotion;
   const [scene, setScene] = useState(0);
   const spin = useRef({ angle: 0.5, velocity: 0, opened: 0, dragging: false, aimX: 0, aimY: 0, leanX: 0, leanY: 0 });
   const running = onScreen && !paused;
@@ -200,7 +202,7 @@ export default function Orbit() {
       <div className="relative z-10 mt-8 flex items-center justify-center gap-3 text-[13px] text-forest-100">
         <button
           type="button"
-          onClick={() => setPaused(!paused)}
+          onClick={() => setChoice(!paused)}
           aria-label={paused ? 'Play animation' : 'Pause animation'}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:border-gold-400 hover:text-gold-400"
         >

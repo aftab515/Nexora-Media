@@ -15,12 +15,12 @@ export default function IndustryHero({ hero }: { hero: IndustryContent['hero'] }
         <div className="shell relative grid items-center gap-x-20 gap-y-14 pb-24 pt-32 lg:min-h-[max(100svh,780px)] lg:grid-cols-[1.25fr_1fr] lg:pb-24 lg:pt-32">
           <div className="relative z-10">
             <h1 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] font-medium leading-[1.04]">
-              <Words text={hero.title} />
+              <Words now text={hero.title} />
             </h1>
-            <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-forest-100" style={{ '--d': '0.6s' } as CSSProperties}>
+            <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-forest-100" style={{ '--d': '0.1s' } as CSSProperties}>
               {hero.intro}
             </p>
-            <div className="rise mt-9 flex flex-wrap gap-3" style={{ '--d': '0.75s' } as CSSProperties}>
+            <div className="rise mt-9 flex flex-wrap gap-3" style={{ '--d': '0.25s' } as CSSProperties}>
               <button type="button" onClick={() => scrollToId('contact')} className="btn btn-gold">
                 {hero.cta}
                 <ArrowRight size={17} className="btn-arrow" aria-hidden="true" />

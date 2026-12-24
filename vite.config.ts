@@ -9,7 +9,16 @@ export default defineConfig({
   appType: 'mpa',
   build: {
     rollupOptions: {
-      input: ['index.html', 'dental-clinic-marketing.html', 'beauty-brand-marketing.html', 'restaurant-marketing.html'],
+      input: [
+        'index.html',
+        'dental-clinic-marketing.html',
+        'beauty-brand-marketing.html',
+        'restaurant-marketing.html',
+        'social-media-management.html',
+        'reels-production.html',
+        'meta-ads-management.html',
+        'social-media-marketing-faisalabad.html',
+      ],
     },
   },
   resolve: {
