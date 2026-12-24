@@ -4,6 +4,13 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ## [Unreleased]
 
+### Changed (Round two)
+- Growth planner asks one question at a time, with tap-to-continue answers, full keyboard support and clear messages when an answer is missing. The recommendations are unchanged.
+- "What we replace" gains a draggable before and after comparison of one photo as an unplanned and a planned post (a sample, not client work).
+- Package cards picture the month's posts, Reels and ad campaigns.
+- Dark sections open out from rounded cards on scroll, and the hero leans towards the mouse.
+- New social share image matching the site.
+
 ### Changed (Motion redesign)
 - New visual design in the same palette as the social posts (forest green, ivory, gold), with self-hosted Fraunces and Inter. The previous fonts were named in the config but never loaded.
 - Hero: concept campaigns orbit a phone playing sample Reels that end in an inquiry. Draggable, and pausable.

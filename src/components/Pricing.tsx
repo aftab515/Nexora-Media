@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check, Play } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
 import { localCurrency, type Currency } from '../lib/currency';
@@ -9,6 +9,8 @@ type Package = {
   name: string;
   price: string;
   usd: string;
+  /** What arrives each month, drawn as small pictures on the card. */
+  kit: { posts?: number; reels?: number; campaigns?: number };
   features: string[];
   popular?: boolean;
   note?: string;
@@ -30,6 +32,7 @@ const CATALOGS: Catalog[] = [
     packages: [
       {
         name: 'Starter Presence',
+        kit: { posts: 4 },
         price: 'PKR 7,000 / Mo',
         usd: 'USD 79 / Mo',
         features: [
@@ -41,6 +44,7 @@ const CATALOGS: Catalog[] = [
       },
       {
         name: 'Growth Starter',
+        kit: { posts: 5, reels: 1 },
         price: 'PKR 10,000 / Mo',
         usd: 'USD 99 / Mo',
         features: [
@@ -52,6 +56,7 @@ const CATALOGS: Catalog[] = [
       },
       {
         name: 'Standard Growth',
+        kit: { posts: 14, reels: 2 },
         price: 'PKR 30,000 / Mo',
         usd: 'USD 299 / Mo',
         popular: true,
@@ -71,6 +76,7 @@ const CATALOGS: Catalog[] = [
     packages: [
       {
         name: 'Essential Reels',
+        kit: { reels: 4 },
         price: 'PKR 15,000 / Mo',
         usd: 'USD 199 / Mo',
         features: [
@@ -81,6 +87,7 @@ const CATALOGS: Catalog[] = [
       },
       {
         name: 'Growth Reels',
+        kit: { reels: 6 },
         price: 'PKR 20,000 / Mo',
         usd: 'USD 279 / Mo',
         popular: true,
@@ -100,6 +107,7 @@ const CATALOGS: Catalog[] = [
     packages: [
       {
         name: 'Campaign Essentials',
+        kit: { campaigns: 2 },
         price: 'PKR 25,000 / Mo',
         usd: 'USD 249 / Mo',
         features: [
@@ -110,6 +118,7 @@ const CATALOGS: Catalog[] = [
       },
       {
         name: 'Advanced Growth',
+        kit: { campaigns: 4 },
         price: 'PKR 30,000 / Mo',
         usd: 'USD 349 / Mo',
         popular: true,
@@ -124,8 +133,36 @@ const CATALOGS: Catalog[] = [
   },
 ];
 
+const ART = ['pizza-restaurant', 'international-skincare', 'dental-clinic', 'burger-restaurant', 'healthcare-clinic', 'family-hospital'];
+const art = (i: number) => `/portfolio/thumbs/${ART[i % ART.length]}.webp`;
+
+/** The month's work at a glance: upright tiles are posts, tall ones are Reels, wide ones are ad campaigns. */
+function Kit({ kit, popular }: { kit: Package['kit']; popular?: boolean }) {
+  const tiles = [
+    ...Array.from({ length: kit.posts ?? 0 }, () => 'post' as const),
+    ...Array.from({ length: kit.reels ?? 0 }, () => 'reel' as const),
+    ...Array.from({ length: kit.campaigns ?? 0 }, () => 'ad' as const),
+  ];
+  const size = { post: 'h-10 w-8', reel: 'h-14 w-8', ad: 'h-14 w-[4.5rem]' };
+  return (
+    <div className="mt-6 flex min-h-[56px] flex-wrap items-end gap-1.5" aria-hidden="true">
+      {tiles.map((kind, i) => (
+        <span
+          key={i}
+          className={`pop relative overflow-hidden rounded-md ${size[kind]} ${kind === 'reel' ? 'ring-2 ring-gold-500' : ''}`}
+          style={{ '--d': `${0.25 + i * 0.045}s` } as CSSProperties}
+        >
+          <img src={art(i)} alt="" loading="lazy" className="h-full w-full object-cover" />
+          {kind === 'reel' && <span className="absolute inset-0 flex items-center justify-center bg-forest-900/35 text-cream"><Play size={13} fill="currentColor" /></span>}
+          {kind === 'ad' && <span className={`absolute inset-x-0 bottom-0 flex h-4 items-center justify-end px-1 ${popular ? 'bg-gold-400' : 'bg-forest-700'}`}><ArrowUpRight size={11} className={popular ? 'text-forest-900' : 'text-cream'} /></span>}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function PackageCard({ pkg, currency, order }: { pkg: Package; currency: Currency; order: number }) {
-  const { name, price, usd, features, popular, note } = pkg;
+  const { name, price, usd, kit, features, popular, note } = pkg;
   const [main, other] = currency === 'PKR' ? [price, usd] : [usd, price];
   const audience = currency === 'PKR' ? 'outside Pakistan' : 'in Pakistan';
 
@@ -140,7 +177,7 @@ function PackageCard({ pkg, currency, order }: { pkg: Package; currency: Currenc
         <h3 className="font-serif text-2xl font-medium">{name}</h3>
         {popular && <span className="rounded-full bg-gold-400 px-3 py-1 text-[13px] font-semibold text-forest-900">Recommended</span>}
       </div>
-      <p className="mt-5 overflow-hidden whitespace-nowrap font-serif text-[2.1rem] font-medium sm:text-[2.5rem] leading-tight tracking-tight">
+      <p className="mt-5 overflow-hidden whitespace-nowrap pb-1.5 font-serif text-[2.1rem] font-medium sm:text-[2.5rem] leading-tight tracking-tight">
         <span key={currency} className="roll" style={{ '--d': `${order * 0.06}s` } as CSSProperties}>
           {main.replace(' / Mo', '')}
           <span className={`font-sans text-base tracking-normal ${popular ? 'text-forest-100' : 'text-forest-500'}`}> a month</span>
@@ -149,6 +186,8 @@ function PackageCard({ pkg, currency, order }: { pkg: Package; currency: Currenc
       <p className={`mt-1 text-[15px] ${popular ? 'text-forest-100' : 'text-forest-500'}`}>
         {other.replace(' / Mo', '')} for clients {audience}
       </p>
+
+      <Kit kit={kit} popular={popular} />
 
       <ul className={`mt-7 flex flex-1 flex-col gap-3.5 border-t pt-7 ${popular ? 'border-cream/20' : 'border-forest-700/15'}`}>
         {features.map((feature) => (

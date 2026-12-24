@@ -24,11 +24,12 @@ const TILT = -14 * (Math.PI / 180);
 
 export default function Orbit() {
   const stage = useRef<HTMLDivElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const onScreen = useInView(stage);
   const [paused, setPaused] = useState(prefersReducedMotion);
   const [scene, setScene] = useState(0);
-  const spin = useRef({ angle: 0.5, velocity: 0, opened: 0, dragging: false });
+  const spin = useRef({ angle: 0.5, velocity: 0, opened: 0, dragging: false, aimX: 0, aimY: 0, leanX: 0, leanY: 0 });
   const running = onScreen && !paused;
 
   useEffect(() => {
@@ -51,15 +52,17 @@ export default function Orbit() {
       const state = spin.current;
       const open = 1 - Math.pow(1 - state.opened, 4);
       const rx = Math.min(width * 0.43, 350) * (0.25 + 0.75 * open);
-      const ry = height * 0.17 * open;
+      const ry = height * (0.17 + state.leanY * 0.05) * open;
+      const tilt = TILT + state.leanX * 0.1;
+      if (phone.current) phone.current.style.transform = `translate(-50%,-50%) perspective(1100px) rotateY(${(state.leanX * 13).toFixed(2)}deg) rotateX(${(-state.leanY * 9).toFixed(2)}deg)`;
       cards.current.forEach((card, i) => {
         if (!card) return;
         const angle = state.angle + (i / CARDS.length) * Math.PI * 2 - (1 - open) * 2.4;
         const x = Math.cos(angle) * rx;
         const y = Math.sin(angle) * ry;
         const near = (Math.sin(angle) + 1) / 2; // 0 at the back, 1 at the front
-        const px = x * Math.cos(TILT) - y * Math.sin(TILT);
-        const py = x * Math.sin(TILT) + y * Math.cos(TILT) + height * 0.15;
+        const px = x * Math.cos(tilt) - y * Math.sin(tilt);
+        const py = x * Math.sin(tilt) + y * Math.cos(tilt) + height * 0.15;
         const scale = 0.56 + near * 0.44;
         card.style.transform = `translate(-50%,-50%) translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${scale.toFixed(3)}) perspective(900px) rotateY(${(-Math.cos(angle) * 26).toFixed(1)}deg)`;
         card.style.zIndex = near > 0.5 ? String(60 + Math.round(near * 20)) : String(10 + Math.round(near * 20));
@@ -80,6 +83,9 @@ export default function Orbit() {
       state.opened = Math.min(1, state.opened + dt / 1.8);
       const scrolled = window.scrollY - lastScroll;
       lastScroll = window.scrollY;
+      const follow = 1 - Math.pow(0.02, dt);
+      state.leanX += ((paused ? 0 : state.aimX) - state.leanX) * follow;
+      state.leanY += ((paused ? 0 : state.aimY) - state.leanY) * follow;
       if (!paused) state.velocity += scrolled * 0.0035;
       if (!state.dragging) {
         state.angle += (state.velocity + (paused ? 0 : 0.2)) * dt;
@@ -114,6 +120,13 @@ export default function Orbit() {
       if (reduced) place();
     };
     const up = () => { spin.current.dragging = false; };
+    // The whole scene leans gently towards the mouse.
+    const aim = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      spin.current.aimX = (event.clientX / window.innerWidth) * 2 - 1;
+      spin.current.aimY = (event.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener('pointermove', aim, { passive: true });
     node.addEventListener('pointerdown', down);
     node.addEventListener('pointermove', move);
     node.addEventListener('pointerup', up);
@@ -122,6 +135,7 @@ export default function Orbit() {
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      window.removeEventListener('pointermove', aim);
       node.removeEventListener('pointerdown', down);
       node.removeEventListener('pointermove', move);
       node.removeEventListener('pointerup', up);
@@ -140,7 +154,7 @@ export default function Orbit() {
         aria-label="Illustration: a phone playing a sample Reel and receiving a customer inquiry, circled by six Nexora Media concept campaigns"
       >
         {/* Phone */}
-        <div className="absolute left-1/2 top-[44%] z-50 h-[380px] w-[186px] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] bg-forest-900 p-[7px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.7),inset_0_0_0_1.5px_rgba(211,182,128,0.45)] sm:h-[500px] sm:w-[244px] sm:rounded-[2.5rem] sm:p-2">
+        <div ref={phone} className="absolute left-1/2 top-[44%] z-50 h-[380px] w-[186px] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] bg-forest-900 p-[7px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.7),inset_0_0_0_1.5px_rgba(211,182,128,0.45)] sm:h-[500px] sm:w-[244px] sm:rounded-[2.5rem] sm:p-2">
           <div className="relative h-full overflow-hidden rounded-[1.6rem] bg-forest-700 sm:rounded-[2rem]">
             <div key={scene} className="fade absolute inset-0">
               <img src={photo} alt="" className="settle h-full w-full object-cover" draggable={false} />

@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import BeforeAfter from './BeforeAfter';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import Strike from './Strike';
@@ -81,27 +82,30 @@ export default function WhyNexora() {
           </ol>
         </div>
 
-        <div className="mt-28">
+        <div className="mt-28 grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
           <Reveal>
-            <h3 className="font-serif text-3xl font-medium sm:text-4xl">What we replace</h3>
+            <BeforeAfter />
           </Reveal>
-          <ul className="mt-8 border-b border-forest-700/15">
-            {SWAPS.map(([before, after], i) => (
-              <li key={before}>
-                <Reveal delay={i * 140}>
-                  <div className="grid items-baseline gap-x-8 gap-y-1 border-t border-forest-700/15 py-6 sm:grid-cols-[1fr_1.4fr]">
-                    <p className="text-lg text-forest-500">
-                      <span className="sr-only">Unplanned marketing: </span>
-                      <Strike delay={0.5 + i * 0.2}>{before}</Strike>
-                    </p>
-                    <p className="font-serif text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
-                      <span className="sr-only">With Nexora: </span>{after}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h3 className="font-serif text-3xl font-medium leading-tight sm:text-[2.75rem]">What we replace, and what with</h3>
+            <ul className="mt-8 border-b border-forest-700/15">
+              {SWAPS.map(([before, after], i) => (
+                <li key={before}>
+                  <Reveal delay={i * 140}>
+                    <div className="border-t border-forest-700/15 py-6">
+                      <p className="text-lg text-forest-500">
+                        <span className="sr-only">Unplanned marketing: </span>
+                        <Strike delay={0.5 + i * 0.2}>{before}</Strike>
+                      </p>
+                      <p className="mt-1.5 font-serif text-3xl font-medium leading-tight sm:text-4xl">
+                        <span className="sr-only">With Nexora: </span>{after}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
