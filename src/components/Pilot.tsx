@@ -34,7 +34,8 @@ export default function Pilot() {
   const there = PRICES[currency === 'PKR' ? 'USD' : 'PKR'];
 
   return (
-    <section id="pilot" className="relative overflow-hidden bg-forest-700 py-24 text-cream lg:py-32">
+    <section id="pilot" className="relative isolate bg-cream py-24 text-cream lg:py-32">
+      <div className="unfold absolute inset-0 -z-10 bg-forest-700" aria-hidden="true" />
       <div className="shell relative">
         <SectionHeading
           light

@@ -12,8 +12,8 @@ const CHANNELS = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-forest-900 pb-20 pt-24 text-cream lg:pt-32">
-      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <section id="contact" className="relative isolate bg-cream pb-20 pt-24 text-cream lg:pt-32">
+      <div className="unfold absolute inset-0 -z-10 overflow-hidden bg-forest-900" aria-hidden="true">
         <img src="/photos/filming.webp" alt="" loading="lazy" decoding="async" className="drift h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-900 via-forest-900/60 to-forest-900" />
       </div>

@@ -3,7 +3,6 @@ import {
   Sparkles,
   MessageCircle,
   CheckCircle2,
-  AlertCircle,
   Copy,
   Share2,
   RotateCcw,
@@ -12,7 +11,9 @@ import {
   Target,
   Languages,
 } from 'lucide-react';
+import PlannerSteps from './PlannerSteps';
 import Words from './Words';
+import { prefersReducedMotion } from '../lib/motion';
 import {
   diagnose,
   buildReportMessage,
@@ -23,58 +24,19 @@ import {
 } from '../lib/auditEngine';
 import { whatsappLink, WHATSAPP_DISPLAY } from '../constants';
 
-const INDUSTRIES = [
-  'Clinic / Healthcare',
-  'Clothing / Fashion Brand',
-  'Restaurant / Cafe',
-  'Salon / Aesthetics',
-  'Real Estate / Builders',
-  'Academy / Education',
-  'E-Commerce / Retail',
-  'Other Local Business',
-];
-
-const SITUATIONS = [
-  'Posting regularly but getting zero sales/inquiries',
-  'Inconsistent posting & basic template designs',
-  'Boosting posts on FB/IG but wasting ad budget',
-  'New brand / Need complete social media setup',
-];
-
-const GOALS = [
-  'Generate More Sales & WhatsApp Leads',
-  'Upgrade Feed & High-Retention Reels',
-  'Scale with Targeted Meta Ads',
-  'Full End-to-End Social Media Management',
-];
-
-const EMPTY_FORM: AuditInput = {
-  brandName: '',
-  industry: '',
-  pageLink: '',
-  situation: '',
-  goal: '',
-};
-
 type Phase = 'form' | 'result';
-
-const inputClasses =
-  'w-full rounded-2xl border border-sage-200 bg-cream px-5 py-4 text-[15px] font-medium text-forest-800 placeholder:text-forest-500 placeholder:font-normal outline-none transition-all duration-300 focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-300/50';
-
-const labelClasses = 'mb-2 block text-sm font-semibold text-forest-800';
 
 export default function AuditForm() {
   const [phase, setPhase] = useState<Phase>('form');
-  const [form, setForm] = useState<AuditInput>(EMPTY_FORM);
-  const [incomplete, setIncomplete] = useState(false);
+  const [form, setForm] = useState<AuditInput | null>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  const firstInput = useRef<HTMLInputElement>(null);
+  const planner = useRef<HTMLDivElement>(null);
   const [copyFailed, setCopyFailed] = useState(false);
   const [result, setResult] = useState<Diagnostic | null>(null);
   const [lang, setLang] = useState<'en' | 'ur'>('en');
   const [copied, setCopied] = useState(false);
 
-  const clientMessage = result
+  const clientMessage = result && form
     ? lang === 'en'
       ? buildClientMessageEn(form, result)
       : buildClientMessageUr(form, result)
@@ -83,43 +45,20 @@ export default function AuditForm() {
     if (phase === 'result') resultHeading.current?.focus();
   }, [phase]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (phase !== 'form') return;
-
-    const data = new FormData(e.currentTarget);
-    const input: AuditInput = {
-      brandName: String(data.get('brandName') ?? '').trim(),
-      industry: String(data.get('industry') ?? ''),
-      pageLink: String(data.get('pageLink') ?? '').trim(),
-      situation: String(data.get('situation') ?? ''),
-      goal: String(data.get('goal') ?? ''),
-    };
-
-    if (
-      !input.brandName ||
-      !input.industry ||
-      !input.situation ||
-      !input.goal
-    ) {
-      setIncomplete(true);
-      return;
-    }
-    setIncomplete(false);
+  const complete = (input: AuditInput) => {
     setForm(input);
     setResult(diagnose(input));
     setPhase('result');
-
+    planner.current?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   };
 
   const reset = () => {
-    setForm(EMPTY_FORM);
+    setForm(null);
     setResult(null);
     setCopied(false);
-    setIncomplete(false);
     setCopyFailed(false);
     setPhase('form');
-    requestAnimationFrame(() => firstInput.current?.focus());
+    requestAnimationFrame(() => document.getElementById('brand-name')?.focus());
   };
 
   const copyMessage = async () => {
@@ -135,7 +74,8 @@ export default function AuditForm() {
   };
 
   return (
-    <section id="audit" className="bg-forest-800 py-24 lg:py-32">
+    <section id="audit" className="relative isolate bg-cream py-24 lg:py-32">
+      <div className="unfold absolute inset-0 -z-10 bg-forest-800" aria-hidden="true" />
       <div className="shell">
         <div className={phase === 'form' ? 'grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16' : ''}>
           <div className="lg:sticky lg:top-32 lg:self-start">
@@ -147,140 +87,10 @@ export default function AuditForm() {
             </p>
           </div>
 
-          <div className={phase === 'form' ? '' : 'mx-auto mt-12 max-w-5xl'}>
-            {phase === 'form' && (
-              <form
-                onSubmit={handleSubmit}
-                className="rise rounded-[2rem] bg-white p-7 shadow-popular sm:p-9"
-              >
-                <div className="flex flex-col gap-5">
-                  <div>
-                    <label htmlFor="brand-name" className={labelClasses}>
-                      Business / Brand Name
-                    </label>
-                    <input
-                      id="brand-name"
-                      ref={firstInput}
-                      type="text"
-                      name="brandName"
-                      maxLength={120}
-                      required
-                      value={form.brandName}
-                      onChange={(e) => setForm({ ...form, brandName: e.target.value })}
-                      placeholder="e.g. Your Business Name"
-                      className={inputClasses}
-                    />
-                  </div>
+          <div ref={planner} className={phase === 'form' ? '' : 'mx-auto mt-12 max-w-5xl'}>
+            {phase === 'form' && <PlannerSteps onComplete={complete} />}
 
-                  <div>
-                    <label htmlFor="industry" className={labelClasses}>
-                      Business Industry / Niche
-                    </label>
-                    <select
-                      id="industry"
-                      name="industry"
-                      required
-                      value={form.industry}
-                      onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                      className={`${inputClasses} appearance-none ${form.industry === '' ? 'text-forest-500 font-normal' : ''}`}
-                    >
-                      <option value="" disabled>
-                        Select your industry
-                      </option>
-                      {INDUSTRIES.map((option) => (
-                        <option key={option} value={option} className="font-medium text-forest-800">
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="page-link" className={labelClasses}>
-                      Instagram or Facebook Page Link / @Handle (optional)
-                    </label>
-                    <input
-                      id="page-link"
-                      type="text"
-                      name="pageLink"
-                      maxLength={300}
-                      value={form.pageLink}
-                      onChange={(e) => setForm({ ...form, pageLink: e.target.value })}
-                      placeholder="e.g. instagram.com/yourbrand or @yourbrand"
-                      className={inputClasses}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="situation" className={labelClasses}>
-                      Current Social Media Situation
-                    </label>
-                    <select
-                      id="situation"
-                      name="situation"
-                      required
-                      value={form.situation}
-                      onChange={(e) => setForm({ ...form, situation: e.target.value })}
-                      className={`${inputClasses} appearance-none ${form.situation === '' ? 'text-forest-500 font-normal' : ''}`}
-                    >
-                      <option value="" disabled>
-                        Select your current situation
-                      </option>
-                      {SITUATIONS.map((option) => (
-                        <option key={option} value={option} className="font-medium text-forest-800">
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="goal" className={labelClasses}>
-                      Primary Business Goal
-                    </label>
-                    <select
-                      id="goal"
-                      name="goal"
-                      required
-                      value={form.goal}
-                      onChange={(e) => setForm({ ...form, goal: e.target.value })}
-                      className={`${inputClasses} appearance-none ${form.goal === '' ? 'text-forest-500 font-normal' : ''}`}
-                    >
-                      <option value="" disabled>
-                        Select your primary goal
-                      </option>
-                      {GOALS.map((option) => (
-                        <option key={option} value={option} className="font-medium text-forest-800">
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn btn-green mt-1"
-                  >
-                    Generate Growth Plan
-                    <Sparkles size={18} className="text-gold-400 transition-transform duration-300 group-hover:scale-125" />
-                  </button>
-
-                  {incomplete && (
-                    <p role="alert" className="flex items-center justify-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-                      <AlertCircle size={16} className="shrink-0" />
-                      Please fill in the required fields above.
-                    </p>
-                  )}
-
-                  <p className="text-center text-[13px] text-forest-500">
-                    Free, no sign-up. Answers stay in your browser until you choose to share or copy them. Do not enter sensitive information.
-                  </p>
-                </div>
-              </form>
-            )}
-
-
-            {phase === 'result' && result && (
+            {phase === 'result' && result && form && (
               <div className="rise flex flex-col gap-6">
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
                   <article className="flex flex-col rounded-[2rem] bg-white p-7 shadow-popular sm:p-8">

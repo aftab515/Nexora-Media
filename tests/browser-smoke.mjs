@@ -70,6 +70,10 @@ try {
       await page.getByRole('button', { name: 'Show Restaurants & Cafes' }).click();
       await page.getByRole('link', { name: 'Discuss your restaurant' }).waitFor();
     }
+    const compare = page.getByRole('slider', { name: 'Compare the unplanned post with the planned one' });
+    await compare.focus();
+    await page.keyboard.press('Home');
+    assert.equal(await compare.inputValue(), '0', 'Before and after works from the keyboard');
     assert.equal(await page.locator('#about').count(), 1);
     assert.equal(await page.locator('#contact').count(), 1);
     assert.equal(await page.locator('#contact a[href^="https://wa.me/"]').count(), 2);
@@ -83,11 +87,23 @@ try {
     await page.getByRole('heading', { name: 'Growth Reels', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Meta Ads Management', exact: true }).click();
     await page.getByRole('heading', { name: 'Advanced Growth', exact: true }).waitFor();
+    const planner = page.locator('#audit form');
+    await planner.getByRole('button', { name: 'Next' }).click();
+    assert.match(await planner.getByRole('alert').innerText(), /business name/, 'An empty answer is explained');
     await page.locator('#brand-name').fill('Sample business');
-    await page.locator('#industry').selectOption('Other Local Business');
-    await page.locator('#situation').selectOption('New brand / Need complete social media setup');
-    await page.locator('#goal').selectOption('Generate More Sales & WhatsApp Leads');
-    await page.getByRole('button', { name: 'Generate Growth Plan' }).click();
+    await page.keyboard.press('Enter');
+    // Tapping a tile moves on by itself; the keyboard picks with arrows and confirms with Enter.
+    await planner.getByText('Other Local Business').click();
+    await planner.getByRole('heading', { name: 'Where are you right now?' }).waitFor();
+    await planner.getByRole('radio').first().focus();
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await planner.getByRole('radio', { name: 'New brand / Need complete social media setup' }).isChecked(), true);
+    await page.keyboard.press('Enter');
+    await planner.getByRole('heading', { name: 'What do you want most?' }).waitFor();
+    await planner.getByRole('button', { name: 'Back' }).click();
+    assert.equal(await planner.getByRole('radio', { name: 'New brand / Need complete social media setup' }).isChecked(), true, 'Back keeps the answer');
+    await planner.getByRole('button', { name: 'Next' }).click();
+    await planner.getByText('Generate More Sales & WhatsApp Leads').click();
     await page.getByRole('heading', { name: 'Preliminary Growth Recommendations' }).waitFor();
     const link = await page.getByRole('link', { name: /Send Growth Plan to Nexora WhatsApp/ }).getAttribute('href');
     const url = new URL(link);

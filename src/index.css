@@ -85,6 +85,11 @@
 .strike svg { position: absolute; left: -1%; top: 46%; width: 102%; height: 0.3em; overflow: visible; clip-path: inset(-10px 100% -10px -6px); }
 .is-visible .strike svg, .strike-now svg { animation: strike 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--strike-delay) forwards; }
 
+@keyframes slide-next { from { opacity: 0; transform: translateX(56px); } }
+@keyframes slide-back { from { opacity: 0; transform: translateX(-56px); } }
+.slide-next { animation: slide-next 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide-back { animation: slide-back 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
 @keyframes strike { to { clip-path: inset(-10px -6px -10px -6px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes pop { from { opacity: 0; transform: translateY(-14px) scale(0.92); } }
@@ -110,6 +115,10 @@
     /* The hero sinks back as the next section slides over it. */
     .recede { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
     @keyframes recede { to { transform: translateY(18%) scale(0.94); opacity: 0.35; } }
+
+    /* A dark section arrives as a rounded card and opens out to the edges. */
+    .unfold { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 65vh; }
+    @keyframes unfold { from { clip-path: inset(0 5% 0 5% round 48px 48px 0 0); } to { clip-path: inset(0 0% 0 0% round 0px 0px 0 0); } }
 
     .drift { animation: drift linear both; animation-timeline: view(); }
     @keyframes drift { from { transform: translateY(-7%) scale(1.16); } to { transform: translateY(7%) scale(1.16); } }

@@ -65,7 +65,8 @@ export default function Industries() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="industries" className="bg-forest-800 py-24 text-cream lg:py-32">
+    <section id="industries" className="relative isolate bg-linen py-24 text-cream lg:py-32">
+      <div className="unfold absolute inset-0 -z-10 bg-forest-800" aria-hidden="true" />
       <div className="shell">
         <SectionHeading
           light
