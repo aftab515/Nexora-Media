@@ -4,6 +4,12 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ## [Unreleased]
 
+### Added (Industry pages)
+- Three new pages, each with its own address, title, description and share image: `/dental-clinic-marketing`, `/beauty-brand-marketing` and `/restaurant-marketing`.
+- Each page answers that industry's customer questions with sample posts, writes out a sample month of Standard Growth, and ends in a WhatsApp or email message the visitor builds with a few taps.
+- Links to the pages from the industries section and the footer, and all four pages in the sitemap.
+- Package prices moved to `src/lib/packages.ts`, so every page reads the same figures. Prices are unchanged.
+
 ### Changed (Round two)
 - Growth planner asks one question at a time, with tap-to-continue answers, full keyboard support and clear messages when an answer is missing. The recommendations are unchanged.
 - "What we replace" gains a draggable before and after comparison of one photo as an unplanned and a planned post (a sample, not client work).

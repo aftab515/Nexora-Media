@@ -1,6 +1,6 @@
 # Nexora Media — website service packages
 
-This document transcribes the packages in `src/components/Pricing.tsx` from the approved source as reviewed on **22 November 2026**. These are **marketing service prices**, not software packages published on GitHub Packages. Confirm scope and any changes with Nexora Media before quoting externally.
+This document transcribes the packages in `src/lib/packages.ts` from the approved source as reviewed on **22 November 2026**. These are **marketing service prices**, not software packages published on GitHub Packages. Confirm scope and any changes with Nexora Media before quoting externally.
 
 ## Social Media Management
 
@@ -26,7 +26,7 @@ This document transcribes the packages in `src/components/Pricing.tsx` from the 
 
 **Meta ad spend is separate and paid directly to Meta.** Outcomes and ROAS are not guaranteed. Final scope, availability, deliverables, production arrangements and contractual terms are agreed with each client.
 
-**Source of truth:** the current website `src/components/Pricing.tsx` is the actual interactive package catalog. This document must be reviewed when prices or deliverables change.
+**Source of truth:** the current website `src/lib/packages.ts` is the actual interactive package catalog. This document must be reviewed when prices or deliverables change.
 
 
 ## International (USD) pricing — set 19 December 2026
