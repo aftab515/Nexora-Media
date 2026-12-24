@@ -39,6 +39,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:4173/ > /dev/null
           node tests/browser-smoke.mjs
+          node tests/industry-pages.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:

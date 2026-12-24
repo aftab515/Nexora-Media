@@ -3,6 +3,7 @@ import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import Strike from './Strike';
 import { localCurrency } from '../lib/currency';
+import { PILOT } from '../lib/packages';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
 
 const INCLUDED = [
@@ -24,8 +25,8 @@ const ASKS = [
 const PILOT_INDUSTRIES = ['Beauty & Cosmetics', 'Dental & Aesthetic Clinics', 'Restaurants & Cafes'];
 
 const PRICES = {
-  PKR: { pilot: 'PKR 15,000', regular: 'PKR 30,000', where: 'in Pakistan' },
-  USD: { pilot: 'USD 149', regular: 'USD 299', where: 'outside Pakistan' },
+  PKR: { pilot: PILOT.price, regular: PILOT.regular, where: 'in Pakistan' },
+  USD: { pilot: PILOT.usd, regular: PILOT.usdRegular, where: 'outside Pakistan' },
 };
 
 export default function Pilot() {

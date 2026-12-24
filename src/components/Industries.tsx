@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
-import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
+import { whatsappLink, INDUSTRY_PAGES, WHATSAPP_MESSAGES } from '../constants';
 
 const INDUSTRIES = [
   {
@@ -114,9 +114,14 @@ export default function Industries() {
                         </ul>
                       </div>
                     </div>
-                    <a href={whatsappLink(WHATSAPP_MESSAGES.industry(label))} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-7">
-                      {cta} <ArrowUpRight size={17} className="btn-arrow" aria-hidden="true" />
-                    </a>
+                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      <a href={whatsappLink(WHATSAPP_MESSAGES.industry(label))} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+                        {cta} <ArrowUpRight size={17} className="btn-arrow" aria-hidden="true" />
+                      </a>
+                      <a href={INDUSTRY_PAGES.find((page) => page.id === id)?.href} aria-label={`See how it works: ${label}`} className="group/more inline-flex min-h-[44px] items-center gap-2 font-semibold underline decoration-gold-500 decoration-2 underline-offset-[6px]">
+                        See how it works <ArrowRight size={17} className="transition-transform duration-300 group-hover/more:translate-x-1" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
 
                   <button

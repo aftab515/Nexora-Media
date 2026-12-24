@@ -12,8 +12,14 @@ import FAQ from './components/FAQ';
 import AuditForm from './components/AuditForm';
 import Footer, { FloatingWhatsApp } from './components/Footer';
 import { Analytics } from '@vercel/analytics/react';
+import { useEffect } from 'react';
 
 function App() {
+  // Links from the industry pages (/#packages) arrive before the sections exist.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
     <div className="min-h-screen bg-cream">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:p-4">Skip to content</a>

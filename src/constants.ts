@@ -22,6 +22,21 @@ export const WHATSAPP_MESSAGES = {
     `Hi Nexora Media! I'm interested in the ${name} (${price}) package.`,
 };
 
+/** The page written for each launch industry. */
+export const INDUSTRY_PAGES = [
+  { id: 'clinics', label: 'Clinics', href: '/dental-clinic-marketing' },
+  { id: 'beauty', label: 'Beauty brands', href: '/beauty-brand-marketing' },
+  { id: 'restaurants', label: 'Restaurants', href: '/restaurant-marketing' },
+] as const;
+
+export type IndustryId = (typeof INDUSTRY_PAGES)[number]['id'];
+
+/** Scrolls to a section, or opens the home page there when this page does not have it. */
 export function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  const section = document.getElementById(id);
+  if (!section) {
+    window.location.assign(`/#${id}`);
+    return;
+  }
+  section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }

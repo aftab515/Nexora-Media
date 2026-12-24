@@ -1,6 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import Logo from './Logo';
-import { whatsappLink, scrollToId, WHATSAPP_MESSAGES, INSTAGRAM_URL, FACEBOOK_URL, CONTACT_EMAIL } from '../constants';
+import { whatsappLink, scrollToId, INDUSTRY_PAGES, WHATSAPP_MESSAGES, INSTAGRAM_URL, FACEBOOK_URL, CONTACT_EMAIL } from '../constants';
 
 const QUICK_LINKS = [
   { label: 'About', id: 'about' },
@@ -19,7 +19,7 @@ export default function Footer() {
   return (
     <footer className="bg-forest-900 pb-28 text-cream">
       <div className="shell border-t border-cream/15 pt-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.7fr_1fr]">
           <div>
             <Logo light />
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-forest-100">
@@ -52,12 +52,25 @@ export default function Footer() {
           </div>
 
           <div>
+            <h3 className="font-serif text-xl">Who we help</h3>
+            <ul className="mt-5">
+              {INDUSTRY_PAGES.map((page) => (
+                <li key={page.id}>
+                  <a href={page.href} className="inline-block py-2 text-[15px] text-forest-100 transition-colors duration-300 hover:text-gold-400">
+                    {page.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h3 className="font-serif text-xl">Start today</h3>
             <p className="mt-5 text-[15px] leading-relaxed text-forest-100">
               Get a free preliminary growth plan based on your business goals, or contact Nexora for a manual page review.
             </p>
             <a
-              href="#audit"
+              href="/#audit"
               className="btn btn-gold mt-6"
             >
               Get a free growth plan

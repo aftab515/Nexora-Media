@@ -11,19 +11,29 @@ const QUESTIONS = [
   ['How do I request a consultation?', 'Choose a package or use the growth planner, then send an inquiry through WhatsApp. The message is prepared for you, but you decide whether to send it.'],
 ];
 
-export default function FAQ() {
+export default function FAQ({
+  questions = QUESTIONS,
+  title = 'Questions, answered plainly',
+  subtitle = 'Pricing, access and what to expect.',
+  message = WHATSAPP_MESSAGES.general,
+}: {
+  questions?: string[][];
+  title?: string;
+  subtitle?: string;
+  message?: string;
+}) {
   return (
     <section id="faq" className="bg-cream py-24 lg:py-32">
       <div className="shell grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 className="title"><Words text="Questions, answered plainly" /></h2>
-          <p className="mt-5 text-[17px] text-forest-500">Pricing, access and what to expect.</p>
-          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" className="btn btn-green mt-8">
+          <h2 className="title"><Words text={title} /></h2>
+          <p className="mt-5 text-[17px] text-forest-500">{subtitle}</p>
+          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-green mt-8">
             <MessageCircle size={18} aria-hidden="true" /> Ask Nexora on WhatsApp
           </a>
         </div>
         <div className="border-b border-forest-700/15">
-          {QUESTIONS.map(([question, answer]) => (
+          {questions.map(([question, answer]) => (
             <details key={question} name="faq" className="faq group border-t border-forest-700/15">
               <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 font-serif text-[1.4rem] font-medium leading-snug transition-colors hover:text-gold-600">
                 {question}

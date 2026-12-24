@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
-import { scrollToId } from '../constants';
+import { scrollToId, INDUSTRY_PAGES, type IndustryId } from '../constants';
 import { prefersReducedMotion } from '../lib/motion';
 
-const NAV_LINKS = [
+type NavLink = { label: string; id: string; href?: string };
+
+const HOME_LINKS: NavLink[] = [
   { label: 'About', id: 'about' },
   { label: 'Services', id: 'services' },
   { label: 'Industries', id: 'industries' },
@@ -16,8 +18,17 @@ const NAV_LINKS = [
   { label: 'Contact', id: 'contact' },
 ];
 
+/** Industry pages link to each other, and to the home page sections they rely on. */
+const PAGE_LINKS: NavLink[] = [
+  { label: 'Home', id: 'home', href: '/' },
+  ...INDUSTRY_PAGES,
+  { label: 'Packages', id: 'packages', href: '/#packages' },
+  { label: 'Pilot Offer', id: 'pilot', href: '/#pilot' },
+  { label: 'Contact', id: 'contact' },
+];
+
 /** The section crossing the middle of the screen. */
-function useCurrentSection() {
+function useCurrentSection(links: NavLink[]) {
   const [current, setCurrent] = useState('');
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
@@ -28,18 +39,34 @@ function useCurrentSection() {
       }),
       { rootMargin: '-45% 0px -54% 0px' }
     );
-    NAV_LINKS.forEach(({ id }) => {
+    links.forEach(({ id }) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [links]);
   return current;
 }
 
-export default function Navbar() {
+/** Another page is a link, a section of this page is a button. */
+function NavItem({ link, go, current, className, style }: {
+  link: NavLink;
+  go: (id: string) => void;
+  current?: 'page' | 'true';
+  className: string;
+  style?: CSSProperties;
+}) {
+  const shared = { 'data-link': link.id, 'aria-current': current, className, style };
+  return link.href
+    ? <a href={link.href} {...shared}>{link.label}</a>
+    : <button type="button" onClick={() => go(link.id)} {...shared}>{link.label}</button>;
+}
+
+export default function Navbar({ page }: { page?: IndustryId }) {
   const [open, setOpen] = useState(false);
-  const current = useCurrentSection();
+  const links = page ? PAGE_LINKS : HOME_LINKS;
+  const section = useCurrentSection(links);
+  const current = section || page || '';
   const list = useRef<HTMLUListElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
 
@@ -76,32 +103,34 @@ export default function Navbar() {
       <div className="page-progress fixed inset-x-0 top-0 h-[3px] bg-gold-400" aria-hidden="true" />
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] bg-cream shadow-[0_16px_40px_-20px_rgba(15,31,24,0.55)]">
         <nav className="flex h-[68px] items-center justify-between pl-5 pr-3" aria-label="Main">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
-            className="shrink-0"
-            aria-label="Back to top"
-          >
-            <Logo />
-          </button>
+          {page ? (
+            <a href="/" className="shrink-0" aria-label="Nexora Media home"><Logo /></a>
+          ) : (
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
+              className="shrink-0"
+              aria-label="Back to top"
+            >
+              <Logo />
+            </button>
+          )}
 
           <ul ref={list} className="relative hidden items-center gap-5 xl:flex">
-            {NAV_LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.id}>
-                <button
-                  data-link={link.id}
-                  onClick={() => go(link.id)}
-                  aria-current={current === link.id ? 'true' : undefined}
+                <NavItem
+                  link={link}
+                  go={go}
+                  current={current === link.id ? (link.id === page ? 'page' : 'true') : undefined}
                   className={`py-3 text-sm font-medium transition-colors ${current === link.id ? 'text-forest-900' : 'text-forest-500 hover:text-forest-900'}`}
-                >
-                  {link.label}
-                </button>
+                />
               </li>
             ))}
             <span ref={marker} aria-hidden="true" className="absolute bottom-1.5 left-0 h-0.5 w-0 rounded-full bg-gold-500 opacity-0 transition-[transform,width,opacity] duration-500 ease-out" />
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href="#audit" onClick={() => go('audit')} className="btn btn-green hidden !min-h-[44px] !px-5 !py-2.5 !text-sm sm:inline-flex">
+            <a href="/#audit" onClick={() => setOpen(false)} className="btn btn-green hidden !min-h-[44px] !px-5 !py-2.5 !text-sm sm:inline-flex">
               Free growth plan
             </a>
             <button
@@ -121,19 +150,19 @@ export default function Navbar() {
           className={`grid transition-[grid-template-rows,visibility] duration-500 ease-out xl:hidden ${open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
         >
           <ul className="max-h-[calc(100svh-100px)] min-h-0 overflow-y-auto px-3">
-            {NAV_LINKS.map((link, i) => (
+            {links.map((link, i) => (
               <li key={link.id} className="border-t border-forest-700/10">
-                <button
-                  onClick={() => go(link.id)}
-                  className={`w-full px-3 py-3 text-left font-serif text-xl text-forest-700 transition-[opacity,transform] duration-500 ease-out ${open ? '' : 'translate-y-4 opacity-0'}`}
+                <NavItem
+                  link={link}
+                  go={go}
+                  current={link.id === page ? 'page' : undefined}
+                  className={`block w-full px-3 py-3 text-left font-serif text-xl text-forest-700 transition-[opacity,transform] duration-500 ease-out ${open ? '' : 'translate-y-4 opacity-0'}`}
                   style={{ transitionDelay: open ? `${80 + i * 35}ms` : '0ms' }}
-                >
-                  {link.label}
-                </button>
+                />
               </li>
             ))}
             <li className="pb-4 pt-3 sm:hidden">
-              <a href="#audit" onClick={() => go('audit')} className="btn btn-green w-full">Free growth plan</a>
+              <a href="/#audit" onClick={() => setOpen(false)} className="btn btn-green w-full">Free growth plan</a>
             </li>
           </ul>
         </div>
