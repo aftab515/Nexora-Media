@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Device fonts scaled to the width of ours, so text does not jump when ours arrive. */
+@font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'); size-adjust: 105%; }
+@font-face { font-family: 'Fraunces Fallback Android'; src: local('Noto Serif'), local('Noto Serif Regular'), local('NotoSerif-Regular'); size-adjust: 99%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto Regular'); size-adjust: 107%; }
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -80,6 +85,9 @@
 .words > span { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.08em 0.04em 0.16em; margin: -0.08em -0.04em -0.16em; }
 .words > span > span { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: 0 100%; transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 45ms); }
 .words.is-visible > span > span { transform: none; }
+/* First headline: plain CSS, so it shows before any script has loaded. */
+.words-now > span > span { transform: none; animation: word-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes word-rise { from { transform: translateY(115%) rotate(4deg); } }
 
 .strike { position: relative; white-space: nowrap; }
 .strike svg { position: absolute; left: -1%; top: 46%; width: 102%; height: 0.3em; overflow: visible; clip-path: inset(-10px 100% -10px -6px); }

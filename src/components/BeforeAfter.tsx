@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
-import { prefersReducedMotion, useInView } from '../lib/motion';
+import { prefersReducedMotion, useInView, useReducedMotion } from '../lib/motion';
 
 const REST = 50;
 
@@ -9,7 +9,9 @@ export default function BeforeAfter() {
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, { once: true, margin: '0px 0px -35% 0px' });
   const touched = useRef(false);
-  const [split, setSplit] = useState(() => (prefersReducedMotion() ? REST : 100));
+  const reducedMotion = useReducedMotion();
+  const [moved, setSplit] = useState<number | null>(null);
+  const split = moved ?? (reducedMotion ? REST : 100);
 
   // Sweeps from the old post to the new one, then settles in the middle.
   useEffect(() => {

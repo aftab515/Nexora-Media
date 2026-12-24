@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight, Check, Play } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
-import { localCurrency, type Currency } from '../lib/currency';
+import { useLocalCurrency, type Currency } from '../lib/currency';
 import { CATALOGS, type Package } from '../lib/packages';
 import { morph } from '../lib/motion';
 
@@ -87,7 +87,9 @@ function PackageCard({ pkg, currency, order }: { pkg: Package; currency: Currenc
 
 export default function Pricing() {
   const [activeId, setActiveId] = useState(CATALOGS[0].id);
-  const [currency, setCurrency] = useState<Currency>(localCurrency);
+  const local = useLocalCurrency();
+  const [chosen, setChosen] = useState<Currency | null>(null);
+  const currency = chosen ?? local;
   const active = CATALOGS.find((c) => c.id === activeId) ?? CATALOGS[0];
 
   return (
@@ -124,7 +126,7 @@ export default function Pricing() {
                 key={code}
                 type="button"
                 aria-pressed={currency === code}
-                onClick={() => setCurrency(code)}
+                onClick={() => setChosen(code)}
                 className={`min-h-[44px] rounded-full px-5 text-[15px] font-medium transition-colors duration-300 ${currency === code ? 'bg-gold-400 text-forest-900' : 'text-forest-700'}`}
               >
                 {code}

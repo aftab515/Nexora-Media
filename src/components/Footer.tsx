@@ -1,16 +1,16 @@
 import { MessageCircle } from 'lucide-react';
 import Logo from './Logo';
-import { whatsappLink, scrollToId, INDUSTRY_PAGES, WHATSAPP_MESSAGES, INSTAGRAM_URL, FACEBOOK_URL, CONTACT_EMAIL } from '../constants';
+import { whatsappLink, INDUSTRY_PAGES, SERVICE_PAGES, WHATSAPP_MESSAGES, INSTAGRAM_URL, FACEBOOK_URL, CONTACT_EMAIL } from '../constants';
 
 const QUICK_LINKS = [
-  { label: 'About', id: 'about' },
-  { label: 'Services', id: 'services' },
-  { label: 'Industries', id: 'industries' },
-  { label: 'Showcase', id: 'showcase' },
-  { label: 'Packages', id: 'packages' },
-  { label: 'Our System', id: 'system' },
-  { label: 'Growth Planner', id: 'audit' },
-  { label: 'Contact', id: 'contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Industries', href: '/#industries' },
+  { label: 'Showcase', href: '/#showcase' },
+  { label: 'Packages', href: '/#packages' },
+  { label: 'Our System', href: '/#system' },
+  { label: 'Growth Planner', href: '/#audit' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export default function Footer() {
@@ -19,7 +19,7 @@ export default function Footer() {
   return (
     <footer className="bg-forest-900 pb-28 text-cream">
       <div className="shell border-t border-cream/15 pt-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.7fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.9fr_1fr]">
           <div>
             <Logo light />
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-forest-100">
@@ -39,29 +39,36 @@ export default function Footer() {
             <h3 className="font-serif text-xl">Explore</h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-6">
               {QUICK_LINKS.map((link) => (
-                <li key={link.id}>
-                  <button
-                    onClick={() => scrollToId(link.id)}
-                    className="py-2 text-left text-[15px] text-forest-100 transition-colors duration-300 hover:text-gold-400"
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="inline-block py-2 text-[15px] text-forest-100 transition-colors duration-300 hover:text-gold-400"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="font-serif text-xl">Who we help</h3>
-            <ul className="mt-5">
-              {INDUSTRY_PAGES.map((page) => (
-                <li key={page.id}>
-                  <a href={page.href} className="inline-block py-2 text-[15px] text-forest-100 transition-colors duration-300 hover:text-gold-400">
-                    {page.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {[
+              { title: 'Services', pages: SERVICE_PAGES },
+              { title: 'Who we help', pages: INDUSTRY_PAGES },
+            ].map(({ title, pages }) => (
+              <nav key={title} aria-label={title} className="mb-9">
+                <h3 className="font-serif text-xl">{title}</h3>
+                <ul className="mt-5">
+                  {pages.map((page) => (
+                    <li key={page.id}>
+                      <a href={page.href} className="inline-block py-2 text-[15px] text-forest-100 transition-colors duration-300 hover:text-gold-400">
+                        {page.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
 
           <div>
@@ -84,7 +91,7 @@ export default function Footer() {
         </details>
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/20 pt-8 sm:flex-row">
           <p className="text-sm text-forest-100">
-            &copy; {year} Nexora Media. All rights reserved. Stock photography from Pexels.
+            &copy; <span suppressHydrationWarning>{year}</span> Nexora Media. All rights reserved. Stock photography from Pexels.
           </p>
         </div>
       </div>

@@ -38,8 +38,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"Fraunces Variable"', 'Georgia', 'serif'],
-        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        serif: ['"Fraunces Variable"', '"Fraunces Fallback"', '"Fraunces Fallback Android"', 'Georgia', 'serif'],
+        sans: ['"Inter Variable"', '"Inter Fallback"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         elevated: '0 24px 48px -24px rgba(18, 36, 21, 0.22)',
