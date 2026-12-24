@@ -4,7 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#F8F8F5',
+        // Same palette as the Nexora social posts.
+        cream: '#F6F1E7',
+        linen: '#EAE1CF',
+        // The swoosh in the official logo.
+        leaf: '#A8BE82',
         sage: {
           50: '#F3F6F1',
           100: '#E4EBE0',
@@ -16,48 +20,34 @@ export default {
           700: '#415E33',
         },
         forest: {
-          50: '#EEF3EE',
-          100: '#D8E3D8',
-          300: '#5F7D62',
-          400: '#3E5C42',
-          500: '#2C4A30',
-          600: '#254028',
-          700: '#1E3D20',
-          800: '#182F1A',
-          900: '#122415',
+          50: '#EDF2EE',
+          100: '#D5E0D9',
+          300: '#6B8577',
+          400: '#4C6658',
+          500: '#3A5647',
+          600: '#2A4A3B',
+          700: '#1F3A2E',
+          800: '#172C23',
+          900: '#0F1F18',
         },
         gold: {
-          300: '#E3CD9C',
-          400: '#D4B878',
-          500: '#C5A059',
-          600: '#A98543',
+          300: '#E4D0A6',
+          400: '#D3B680',
+          500: '#B8975A',
+          600: '#86682F',
         },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-      },
-      letterSpacing: {
-        widest2: '0.22em',
+        serif: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         elevated: '0 24px 48px -24px rgba(18, 36, 21, 0.22)',
         card: '0 12px 32px -20px rgba(18, 36, 21, 0.18)',
         popular: '0 28px 56px -24px rgba(30, 61, 32, 0.38)',
       },
-      keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(28px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'float-slow': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-      },
-      animation: {
-        'fade-up': 'fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'float-slow': 'float-slow 6s ease-in-out infinite',
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },
