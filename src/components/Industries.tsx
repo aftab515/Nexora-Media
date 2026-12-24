@@ -1,4 +1,5 @@
-import { MessageCircle, Sparkles, Stethoscope, UtensilsCrossed } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
@@ -6,7 +7,7 @@ import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
 const INDUSTRIES = [
   {
     id: 'beauty',
-    icon: Sparkles,
+    photo: '/photos/skincare.webp',
     label: 'Beauty & Cosmetics',
     cta: 'Discuss your beauty brand',
     headline: 'Products that sell on screen, not just on the shelf.',
@@ -24,7 +25,7 @@ const INDUSTRIES = [
   },
   {
     id: 'clinics',
-    icon: Stethoscope,
+    photo: '/photos/clinic.webp',
     label: 'Dental & Aesthetic Clinics',
     cta: 'Discuss your clinic',
     headline: 'Patients choose the clinic they trust first.',
@@ -42,7 +43,7 @@ const INDUSTRIES = [
   },
   {
     id: 'restaurants',
-    icon: UtensilsCrossed,
+    photo: '/photos/table.webp',
     label: 'Restaurants & Cafes',
     cta: 'Discuss your restaurant',
     headline: 'Turn scrolling into tables and orders.',
@@ -61,70 +62,84 @@ const INDUSTRIES = [
 ];
 
 export default function Industries() {
+  const [active, setActive] = useState(0);
+
   return (
-    <section id="industries" className="bg-cream py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    <section id="industries" className="bg-forest-800 py-24 text-cream lg:py-32">
+      <div className="shell">
         <SectionHeading
-          eyebrow="WHO WE WORK WITH"
-          title="Built Around Your Industry"
-          subtitle="Different businesses win customers in different ways. We plan content and campaigns for how your customers actually decide."
+          light
+          title="Built around how your customers decide"
+          subtitle="Different businesses win customers in different ways. We plan content and campaigns for yours."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {INDUSTRIES.map(({ id, icon: Icon, label, cta, headline, problems, approach }, i) => (
-            <Reveal key={id} delay={i * 90}>
-              <article
-                data-industry={id}
-                className="flex h-full flex-col rounded-3xl border border-sage-200 bg-white p-7 transition-shadow duration-300 hover:shadow-card"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-700 text-cream">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <p className="mt-6 text-[11px] font-bold tracking-widest2 text-sage-600">{label.toUpperCase()}</p>
-                <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-forest-700">{headline}</h3>
-
-                <h4 className="mt-6 text-sm font-semibold text-forest-800">Common problems</h4>
-                <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-forest-500">
-                  {problems.map((item) => (
-                    <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-gold-500">—</span>{item}</li>
-                  ))}
-                </ul>
-
-                <h4 className="mt-5 text-sm font-semibold text-forest-800">What we build</h4>
-                <ul className="mt-2 flex-1 space-y-1.5 text-[15px] leading-relaxed text-forest-500">
-                  {approach.map((item) => (
-                    <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-sage-600">✓</span>{item}</li>
-                  ))}
-                </ul>
-
-                <a
-                  href={whatsappLink(WHATSAPP_MESSAGES.industry(label))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-7 inline-flex items-center justify-center gap-2 self-start rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-forest-600"
+        {/* Side by side on desktop: the open panel takes the space. Stacked and fully open on phones. */}
+        <Reveal delay={100}>
+          <div className="mt-14 flex flex-col gap-4 lg:h-[640px] lg:flex-row">
+            {INDUSTRIES.map(({ id, photo, label, cta, headline, problems, approach }, i) => {
+              const isOpen = i === active;
+              return (
+                <article
+                  key={id}
+                  data-industry={id}
+                  className="group relative overflow-hidden rounded-[2rem] bg-forest-900 transition-[flex-grow] duration-700 ease-out lg:min-w-0 lg:basis-0"
+                  style={{ flexGrow: isOpen ? 3 : 1 }}
                 >
-                  <MessageCircle size={17} aria-hidden="true" /> {cta}
-                </a>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+                  <img
+                    src={photo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out ${isOpen ? '' : 'lg:scale-110 lg:group-hover:scale-100'}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-900 via-forest-900/85 via-60% to-transparent" />
 
-        <Reveal>
-          <p className="mx-auto mt-10 max-w-2xl text-center text-[15px] leading-relaxed text-forest-500">
-            Also working with salons, jewellery and fashion brands, real estate, consultants and e-commerce,
-            in Pakistan and internationally.{' '}
-            <a
-              href={whatsappLink(WHATSAPP_MESSAGES.general)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-sage-600 underline hover:text-forest-700"
-            >
-              Ask about your industry
-            </a>
-            .
-          </p>
+                  <div className={`relative p-6 pt-52 transition-opacity duration-500 sm:p-9 sm:pt-64 lg:absolute lg:bottom-0 lg:left-0 lg:w-[540px] lg:pt-9 ${isOpen ? 'lg:delay-200' : 'lg:invisible lg:opacity-0'}`}>
+                    <p className="font-semibold text-gold-400">{label}</p>
+                    <h3 className="mt-2 font-serif text-3xl font-medium leading-[1.08] sm:text-4xl">{headline}</h3>
+                    <div className="mt-6 grid gap-6 text-[15px] leading-snug sm:grid-cols-2">
+                      <div>
+                        <h4 className="font-semibold">Common problems</h4>
+                        <ul className="mt-3 space-y-2 text-forest-100">
+                          {problems.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">What we build</h4>
+                        <ul className="mt-3 space-y-2 text-forest-100">
+                          {approach.map((item) => (
+                            <li key={item} className="flex gap-2"><Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-gold-400" />{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    <a href={whatsappLink(WHATSAPP_MESSAGES.industry(label))} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-7">
+                      {cta} <ArrowUpRight size={17} className="btn-arrow" aria-hidden="true" />
+                    </a>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-label={`Show ${label}`}
+                    className={`absolute inset-0 hidden items-end justify-between gap-3 p-6 text-left font-serif text-2xl font-medium leading-tight transition-opacity duration-500 focus-visible:-outline-offset-4 ${isOpen ? '' : 'lg:flex'}`}
+                  >
+                    {label}
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-900 transition-transform duration-500 ease-out group-hover:rotate-90"><Plus size={20} aria-hidden="true" /></span>
+                  </button>
+                </article>
+              );
+            })}
+          </div>
         </Reveal>
+
+        <p className="mt-10 max-w-2xl leading-relaxed text-forest-100">
+          Also working with salons, jewellery and fashion brands, real estate, consultants and e-commerce, in Pakistan
+          and internationally.{' '}
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-400 underline underline-offset-4 hover:text-cream">
+            Ask about your industry
+          </a>
+        </p>
       </div>
     </section>
   );

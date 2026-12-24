@@ -12,7 +12,7 @@ import {
   Target,
   Languages,
 } from 'lucide-react';
-import Reveal from './Reveal';
+import Words from './Words';
 import {
   diagnose,
   buildReportMessage,
@@ -59,7 +59,7 @@ const EMPTY_FORM: AuditInput = {
 type Phase = 'form' | 'result';
 
 const inputClasses =
-  'w-full rounded-2xl border border-sage-200 bg-cream px-5 py-4 text-[15px] font-medium text-forest-800 placeholder:text-forest-400 placeholder:font-normal outline-none transition-all duration-300 focus:border-sage-600 focus:bg-white focus:ring-4 focus:ring-sage-100';
+  'w-full rounded-2xl border border-sage-200 bg-cream px-5 py-4 text-[15px] font-medium text-forest-800 placeholder:text-forest-500 placeholder:font-normal outline-none transition-all duration-300 focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-300/50';
 
 const labelClasses = 'mb-2 block text-sm font-semibold text-forest-800';
 
@@ -135,37 +135,23 @@ export default function AuditForm() {
   };
 
   return (
-    <section id="audit" className="relative overflow-hidden bg-forest-700 py-24 lg:py-28">
-      <div
-        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-forest-500/40 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-sage-600/25 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold tracking-widest2 text-gold-400">
-              NEXORA BRAND GROWTH PLANNER
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-cream sm:text-4xl">
-              Build Your Preliminary Growth Plan
+    <section id="audit" className="bg-forest-800 py-24 lg:py-32">
+      <div className="shell">
+        <div className={phase === 'form' ? 'grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16' : ''}>
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="title text-cream">
+              <Words text="Build your preliminary growth plan" />
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-sage-100">
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-forest-100">
               Answer a few questions for a free, rule-based recommendation. This tool does not inspect your social page, advertising data or actual performance. Request a manual review for verified findings.
             </p>
           </div>
-        </Reveal>
 
-        <Reveal delay={120}>
-          <div className="mx-auto mt-12 max-w-3xl">
+          <div className={phase === 'form' ? '' : 'mx-auto mt-12 max-w-5xl'}>
             {phase === 'form' && (
               <form
                 onSubmit={handleSubmit}
-                className="animate-fade-up rounded-[2rem] bg-white p-7 shadow-popular sm:p-9"
+                className="rise rounded-[2rem] bg-white p-7 shadow-popular sm:p-9"
               >
                 <div className="flex flex-col gap-5">
                   <div>
@@ -196,7 +182,7 @@ export default function AuditForm() {
                       required
                       value={form.industry}
                       onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                      className={`${inputClasses} appearance-none ${form.industry === '' ? 'text-forest-400 font-normal' : ''}`}
+                      className={`${inputClasses} appearance-none ${form.industry === '' ? 'text-forest-500 font-normal' : ''}`}
                     >
                       <option value="" disabled>
                         Select your industry
@@ -235,7 +221,7 @@ export default function AuditForm() {
                       required
                       value={form.situation}
                       onChange={(e) => setForm({ ...form, situation: e.target.value })}
-                      className={`${inputClasses} appearance-none ${form.situation === '' ? 'text-forest-400 font-normal' : ''}`}
+                      className={`${inputClasses} appearance-none ${form.situation === '' ? 'text-forest-500 font-normal' : ''}`}
                     >
                       <option value="" disabled>
                         Select your current situation
@@ -258,7 +244,7 @@ export default function AuditForm() {
                       required
                       value={form.goal}
                       onChange={(e) => setForm({ ...form, goal: e.target.value })}
-                      className={`${inputClasses} appearance-none ${form.goal === '' ? 'text-forest-400 font-normal' : ''}`}
+                      className={`${inputClasses} appearance-none ${form.goal === '' ? 'text-forest-500 font-normal' : ''}`}
                     >
                       <option value="" disabled>
                         Select your primary goal
@@ -273,7 +259,7 @@ export default function AuditForm() {
 
                   <button
                     type="submit"
-                    className="group mt-1 inline-flex items-center justify-center gap-2.5 rounded-full bg-forest-700 px-7 py-4 text-sm font-semibold text-cream shadow-elevated transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-600"
+                    className="btn btn-green mt-1"
                   >
                     Generate Growth Plan
                     <Sparkles size={18} className="text-gold-400 transition-transform duration-300 group-hover:scale-125" />
@@ -286,7 +272,7 @@ export default function AuditForm() {
                     </p>
                   )}
 
-                  <p className="text-center text-[13px] text-forest-400">
+                  <p className="text-center text-[13px] text-forest-500">
                     Free, no sign-up. Answers stay in your browser until you choose to share or copy them. Do not enter sensitive information.
                   </p>
                 </div>
@@ -295,8 +281,8 @@ export default function AuditForm() {
 
 
             {phase === 'result' && result && (
-              <div className="animate-fade-up flex flex-col gap-6">
-                <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rise flex flex-col gap-6">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
                   <article className="flex flex-col rounded-[2rem] bg-white p-7 shadow-popular sm:p-8">
                     <div className="flex items-center justify-between gap-3">
                       <h3 ref={resultHeading} tabIndex={-1} className="font-serif text-xl font-semibold text-forest-700">
@@ -434,7 +420,7 @@ export default function AuditForm() {
                       </p>
                     )}
 
-                    <p className="mt-4 text-center text-[12px] text-forest-400">
+                    <p className="mt-4 text-center text-[12px] text-forest-500">
                       Verify the suggested issues manually before sharing this draft with a client.
                     </p>
                   </article>
@@ -443,7 +429,7 @@ export default function AuditForm() {
                 <div className="flex flex-col items-center gap-3">
                   <button
                     onClick={reset}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-sage-100 transition-colors duration-300 hover:text-gold-400"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-forest-100 transition-colors duration-300 hover:text-gold-400"
                   >
                     <RotateCcw size={15} />
                     Start Another Growth Plan
@@ -452,7 +438,7 @@ export default function AuditForm() {
               </div>
             )}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

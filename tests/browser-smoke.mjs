@@ -56,6 +56,20 @@ try {
     assert.equal(await page.locator('#showcase article').count(), 1);
     await page.getByRole('button', { name: 'All', exact: true }).click();
     assert.equal(await page.locator('#showcase article').count(), 6);
+    await page.getByRole('button', { name: 'Open Ember & Crust' }).click();
+    await page.getByRole('dialog', { name: 'Ember & Crust' }).waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('dialog').count(), 0, 'Escape closes the concept');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Open Ember & Crust', 'Focus returns to the concept');
+    assert.equal(await page.getByRole('button', { name: 'Play animation' }).count(), 1, 'Reduced motion starts with the hero paused');
+    for (const [code, price] of [['USD', 'USD 299'], ['PKR', 'PKR 30,000']]) {
+      await page.getByRole('group', { name: 'Currency' }).getByRole('button', { name: code, exact: true }).click();
+      assert.match(await page.locator('#packages article').nth(2).innerText(), new RegExp('^[^]*?' + price + ' a month'), code + ' leads the price');
+    }
+    if (width >= 1024) {
+      await page.getByRole('button', { name: 'Show Restaurants & Cafes' }).click();
+      await page.getByRole('link', { name: 'Discuss your restaurant' }).waitFor();
+    }
     assert.equal(await page.locator('#about').count(), 1);
     assert.equal(await page.locator('#contact').count(), 1);
     assert.equal(await page.locator('#contact a[href^="https://wa.me/"]').count(), 2);

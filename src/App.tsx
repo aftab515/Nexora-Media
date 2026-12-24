@@ -32,7 +32,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <aside aria-label="Quick contact"><FloatingWhatsApp /></aside>
       <Analytics />
     </div>
   );

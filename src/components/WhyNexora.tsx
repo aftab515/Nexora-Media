@@ -1,141 +1,107 @@
-import { Check, X, User, Crown, Search, PenTool, Rocket } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
+import Strike from './Strike';
+import { useScrollProgress } from '../lib/motion';
 
 const STEPS = [
   {
-    icon: Search,
-    step: 'STEP 01',
-    title: 'Free Audit & Research',
+    title: 'Free audit and research',
     description:
       'We review your page, niche, and competitors to find exactly where attention is leaking away from your brand.',
   },
   {
-    icon: PenTool,
-    step: 'STEP 02',
-    title: 'Content & Funnel Build',
+    title: 'Content and funnel build',
     description:
       'Hook-driven scripts, cohesive luxury branding, and data-backed Meta funnels are built around your offer.',
   },
   {
-    icon: Rocket,
-    step: 'STEP 03',
-    title: 'Publish, Test & Scale',
+    title: 'Publish, test and scale',
     description:
-      'We publish, track, and optimize weekly — turning digital attention into qualified WhatsApp & DM inquiries.',
+      'We publish, track, and optimize weekly, turning digital attention into qualified WhatsApp and DM inquiries.',
   },
 ];
 
-const FREELANCER_POINTS = [
-  'Basic templates',
-  'Random posting',
-  'Unmeasured boosting',
+const SWAPS = [
+  ['Basic templates', 'Cohesive luxury branding'],
+  ['Random posting', 'Hook-driven scripts'],
+  ['Unmeasured boosting', 'Data-backed Meta funnels'],
 ];
 
-const NEXORA_POINTS = [
-  'Hook-driven scripts',
-  'Cohesive luxury branding',
-  'Data-backed Meta funnels',
+const CURVE = 'M0 200 C 260 200, 500 70, 1040 20';
+
+// Each step's dot on that curve, as a share of the drawing's width and height.
+const DOTS = [
+  { x: 4, y: 82.9 },
+  { x: 40, y: 55.2 },
+  { x: 76, y: 23.4 },
 ];
 
 export default function WhyNexora() {
+  const path = useRef<HTMLDivElement>(null);
+  const [drawn, setDrawn] = useState(0);
+  useScrollProgress(path, useCallback((p: number) => setDrawn(p), []), 0.8, 0.75);
+
   return (
-    <section id="system" className="bg-white py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    <section id="system" className="overflow-hidden bg-cream py-24 lg:py-32">
+      <div className="shell">
         <SectionHeading
-          eyebrow="WHY NEXORA"
-          title="A Structured Approach to Growth"
-          subtitle="A clear process connects brand positioning, content and campaign measurement."
+          title="A structured approach to growth"
+          subtitle="A clear process connects brand positioning, content and campaign measurement. Without defined goals, it is harder to evaluate performance."
         />
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
-          <Reveal>
-            <article className="flex h-full flex-col rounded-3xl border border-sage-200 bg-cream p-8">
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-200 text-forest-800">
-                  <User size={22} />
-                </span>
-                <h3 className="font-serif text-xl font-semibold text-forest-500">
-                  Unplanned Marketing
-                </h3>
-              </div>
-              <div className="my-6 h-px w-full bg-sage-200" aria-hidden="true" />
-              <ul className="flex flex-1 flex-col gap-4">
-                {FREELANCER_POINTS.map((point) => (
-                  <li key={point} className="flex items-center gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-200 text-forest-500">
-                      <X size={14} />
-                    </span>
-                    <span className="text-[15px] font-medium text-forest-500">{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm italic text-forest-400">
-                Without defined goals, it is harder to evaluate performance.
-              </p>
-            </article>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <article className="relative flex h-full flex-col rounded-3xl bg-forest-700 p-8 shadow-popular">
-              <span className="absolute right-6 top-6 flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-forest-900">
-                <Crown size={17} />
-              </span>
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-500 text-cream">
-                  <Crown size={22} />
-                </span>
-                <h3 className="font-serif text-xl font-semibold text-cream">
-                  The Nexora Revenue System
-                </h3>
-              </div>
-              <div className="my-6 h-px w-full bg-forest-500" aria-hidden="true" />
-              <ul className="flex flex-1 flex-col gap-4">
-                {NEXORA_POINTS.map((point) => (
-                  <li key={point} className="flex items-center gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-500 text-forest-900">
-                      <Check size={14} />
-                    </span>
-                    <span className="text-[15px] font-medium text-sage-100">{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm italic text-gold-400">
-                Strategy, craft, and data pointed at one goal: paying clients.
-              </p>
-            </article>
-          </Reveal>
-        </div>
-
-        <div className="mx-auto mt-20 max-w-5xl">
-          <Reveal>
-            <p className="text-center text-[11px] font-bold tracking-widest2 text-sage-600">
-              HOW IT WORKS
-            </p>
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {STEPS.map(({ icon: Icon, step, title, description }, i) => (
-              <Reveal key={step} delay={i * 110}>
-                <article className="group relative h-full rounded-3xl border border-sage-200 bg-cream p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sage-300 hover:shadow-card">
-                  <span className="absolute right-6 top-6 font-serif text-5xl font-semibold text-sage-100 transition-colors duration-300 group-hover:text-gold-300">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-700 text-cream transition-colors duration-300 group-hover:bg-sage-600">
-                    <Icon size={22} />
-                  </span>
-                  <p className="mt-5 text-[11px] font-bold tracking-widest2 text-gold-600">
-                    {step}
-                  </p>
-                  <h4 className="mt-2 font-serif text-lg font-semibold text-forest-700">
-                    {title}
-                  </h4>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-forest-500">
-                    {description}
-                  </p>
-                </article>
-              </Reveal>
+        <div ref={path} className="relative mt-16">
+          {/* The logo's swoosh, drawn as you scroll. A straight line on phones. */}
+          <div className="relative hidden h-[240px] lg:block" aria-hidden="true">
+            <svg viewBox="0 0 1000 240" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+              <path d={CURVE} fill="none" stroke="#1F3A2E" strokeOpacity="0.15" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <svg viewBox="0 0 1000 240" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" style={{ clipPath: `inset(-20px ${100 - drawn * 105}% -20px -20px)` }}>
+              <path d={CURVE} fill="none" stroke="#B8975A" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+            {DOTS.map((dot) => (
+              <span
+                key={dot.x}
+                className={`absolute h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-cream transition-[background-color,scale] duration-500 ease-out ${drawn * 105 >= dot.x ? 'scale-125 bg-gold-500' : 'bg-forest-100'}`}
+                style={{ left: `${dot.x}%`, top: `${dot.y}%` }}
+              />
             ))}
           </div>
+          <div className="absolute bottom-2 left-[11px] top-2 w-0.5 bg-forest-700/15 lg:hidden" aria-hidden="true">
+            <div className="h-full origin-top bg-gold-500" style={{ transform: `scaleY(${drawn})` }} />
+          </div>
+          <ol className="grid gap-12 lg:grid-cols-[36fr_36fr_28fr] lg:gap-0">
+            {STEPS.map(({ title, description }, i) => (
+              <li key={title} className={`relative pl-12 transition-opacity duration-700 lg:pl-10 lg:pr-10 ${drawn * 105 >= DOTS[i].x ? '' : 'opacity-40'}`}>
+                <span aria-hidden="true" className={`absolute left-0 top-1.5 h-6 w-6 rounded-full border-4 border-cream transition-colors duration-500 lg:hidden ${drawn * 105 >= DOTS[i].x ? 'bg-gold-500' : 'bg-forest-100'}`} />
+                <h3 className="font-serif text-[1.7rem] font-medium leading-tight"><span className="sr-only">Step {i + 1}: </span>{title}</h3>
+                <p className="mt-3 leading-relaxed text-forest-500">{description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-28">
+          <Reveal>
+            <h3 className="font-serif text-3xl font-medium sm:text-4xl">What we replace</h3>
+          </Reveal>
+          <ul className="mt-8 border-b border-forest-700/15">
+            {SWAPS.map(([before, after], i) => (
+              <li key={before}>
+                <Reveal delay={i * 140}>
+                  <div className="grid items-baseline gap-x-8 gap-y-1 border-t border-forest-700/15 py-6 sm:grid-cols-[1fr_1.4fr]">
+                    <p className="text-lg text-forest-500">
+                      <span className="sr-only">Unplanned marketing: </span>
+                      <Strike delay={0.5 + i * 0.2}>{before}</Strike>
+                    </p>
+                    <p className="font-serif text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
+                      <span className="sr-only">With Nexora: </span>{after}
+                    </p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

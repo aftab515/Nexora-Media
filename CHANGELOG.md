@@ -4,6 +4,15 @@ All substantive changes to the Nexora Media website are tracked in GitHub pull r
 
 ## [Unreleased]
 
+### Changed (Motion redesign)
+- New visual design in the same palette as the social posts (forest green, ivory, gold), with self-hosted Fraunces and Inter. The previous fonts were named in the config but never loaded.
+- Hero: concept campaigns orbit a phone playing sample Reels that end in an inquiry. Draggable, and pausable.
+- Services: each service has a short animated demonstration. Illustrations only, no performance figures.
+- Industries: expanding photo panels. Showcase: animated filtering and a full-size view of each concept.
+- Packages: PKR / USD switch. Visitors on Pakistan time start in PKR, everyone else in USD. Prices are unchanged.
+- Process: the logo's swoosh draws itself through the three steps on scroll.
+- All motion respects the reduced-motion setting, and no animation library was added.
+
 ### Added (Pilot offer)
 - Founding Client Pilot section (30 days of Standard Growth at half price, PKR 15,000 / USD 149, in exchange for a case study) with its own WhatsApp message and nav link.
 

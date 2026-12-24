@@ -1,5 +1,5 @@
-import { MessageCircle } from 'lucide-react';
-import SectionHeading from './SectionHeading';
+import { MessageCircle, Plus } from 'lucide-react';
+import Words from './Words';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
 
 const QUESTIONS = [
@@ -13,21 +13,25 @@ const QUESTIONS = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="bg-white py-24 lg:py-28">
-      <div className="mx-auto max-w-4xl px-5 lg:px-8">
-        <SectionHeading eyebrow="BEFORE WE START" title="Frequently Asked Questions" subtitle="Clear answers about pricing, access and expectations." />
-        <div className="mt-10 space-y-3">
-          {QUESTIONS.map(([question, answer]) => (
-            <details key={question} className="rounded-2xl border border-sage-200 bg-cream px-6 py-5">
-              <summary className="cursor-pointer font-semibold text-forest-700">{question}</summary>
-              <p className="mt-3 text-[15px] leading-relaxed text-forest-500">{answer}</p>
-            </details>
-          ))}
-        </div>
-        <div className="mt-9 text-center">
-          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-forest-700 px-7 py-4 text-sm font-semibold text-cream hover:bg-forest-600">
+    <section id="faq" className="bg-cream py-24 lg:py-32">
+      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <h2 className="title"><Words text="Questions, answered plainly" /></h2>
+          <p className="mt-5 text-[17px] text-forest-500">Pricing, access and what to expect.</p>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" className="btn btn-green mt-8">
             <MessageCircle size={18} aria-hidden="true" /> Ask Nexora on WhatsApp
           </a>
+        </div>
+        <div className="border-b border-forest-700/15">
+          {QUESTIONS.map(([question, answer]) => (
+            <details key={question} name="faq" className="faq group border-t border-forest-700/15">
+              <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 font-serif text-[1.4rem] font-medium leading-snug transition-colors hover:text-gold-600">
+                {question}
+                <Plus size={22} aria-hidden="true" className="mt-1 shrink-0 transition-transform duration-500 ease-out group-open:rotate-[135deg]" />
+              </summary>
+              <p className="max-w-2xl pb-7 text-[17px] leading-relaxed text-forest-500">{answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

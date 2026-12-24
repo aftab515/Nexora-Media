@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Check, Info } from 'lucide-react';
-import Reveal from './Reveal';
+import { useState, type CSSProperties } from 'react';
+import { Check } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { whatsappLink, WHATSAPP_MESSAGES } from '../constants';
+import { localCurrency, type Currency } from '../lib/currency';
+import { morph } from '../lib/motion';
 
 type Package = {
   name: string;
@@ -36,7 +37,7 @@ const CATALOGS: Catalog[] = [
           'Captions & Hashtags',
           'Scheduled Publishing',
         ],
-        note: 'No Intro Posts • No Reels',
+        note: 'Intro posts and Reels not included',
       },
       {
         name: 'Growth Starter',
@@ -123,77 +124,50 @@ const CATALOGS: Catalog[] = [
   },
 ];
 
-function PackageCard({ pkg }: { pkg: Package }) {
+function PackageCard({ pkg, currency, order }: { pkg: Package; currency: Currency; order: number }) {
   const { name, price, usd, features, popular, note } = pkg;
+  const [main, other] = currency === 'PKR' ? [price, usd] : [usd, price];
+  const audience = currency === 'PKR' ? 'outside Pakistan' : 'in Pakistan';
 
   return (
     <article
-      className={`relative flex h-full flex-col rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 ${
-        popular
-          ? 'bg-forest-700 text-cream shadow-popular'
-          : 'border border-sage-200 bg-white shadow-card hover:shadow-elevated'
+      className={`rise group relative flex h-full min-w-0 flex-col rounded-[2rem] p-6 sm:p-8 transition-transform duration-500 ease-out hover:-translate-y-2 ${
+        popular ? 'bg-forest-700 text-cream shadow-popular lg:-my-4 lg:py-12' : 'bg-linen'
       }`}
+      style={{ '--d': `${order * 0.09}s` } as CSSProperties}
     >
-      {popular && (
-        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold-500 px-4 py-1.5 text-[11px] font-bold tracking-widest2 text-forest-900 shadow-card">
-          RECOMMENDED
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-serif text-2xl font-medium">{name}</h3>
+        {popular && <span className="rounded-full bg-gold-400 px-3 py-1 text-[13px] font-semibold text-forest-900">Recommended</span>}
+      </div>
+      <p className="mt-5 overflow-hidden whitespace-nowrap font-serif text-[2.1rem] font-medium sm:text-[2.5rem] leading-tight tracking-tight">
+        <span key={currency} className="roll" style={{ '--d': `${order * 0.06}s` } as CSSProperties}>
+          {main.replace(' / Mo', '')}
+          <span className={`font-sans text-base tracking-normal ${popular ? 'text-forest-100' : 'text-forest-500'}`}> a month</span>
         </span>
-      )}
-
-      <h3
-        className={`font-serif text-2xl font-semibold ${popular ? 'text-cream' : 'text-forest-700'}`}
-      >
-        {name}
-      </h3>
-      <p
-        className={`mt-2 font-serif text-3xl font-bold ${
-          popular ? 'text-gold-400' : 'text-sage-600'
-        }`}
-      >
-        {price}
       </p>
-      <p className={`mt-1 text-sm font-semibold ${popular ? 'text-sage-100' : 'text-forest-400'}`}>
-        {usd} <span className="font-normal">· international clients</span>
+      <p className={`mt-1 text-[15px] ${popular ? 'text-forest-100' : 'text-forest-500'}`}>
+        {other.replace(' / Mo', '')} for clients {audience}
       </p>
 
-      <div
-        className={`my-6 h-px w-full ${popular ? 'bg-forest-500' : 'bg-sage-200'}`}
-        aria-hidden="true"
-      />
-
-      <ul className="flex flex-1 flex-col gap-3.5">
+      <ul className={`mt-7 flex flex-1 flex-col gap-3.5 border-t pt-7 ${popular ? 'border-cream/20' : 'border-forest-700/15'}`}>
         {features.map((feature) => (
-          <li key={feature} className="flex items-start gap-3">
-            <Check
-              size={18}
-              className={`mt-0.5 shrink-0 ${popular ? 'text-gold-400' : 'text-sage-600'}`}
-            />
-            <span
-              className={`text-[15px] font-medium leading-snug ${
-                popular ? 'text-sage-100' : 'text-forest-500'
-              }`}
-            >
-              {feature}
-            </span>
+          <li key={feature} className="flex items-start gap-3 leading-snug">
+            <Check size={18} aria-hidden="true" className={`mt-0.5 shrink-0 ${popular ? 'text-gold-400' : 'text-gold-600'}`} />
+            {feature}
           </li>
         ))}
       </ul>
 
-      {note && (
-        <p className="mt-5 text-[13px] italic text-forest-400">{note}</p>
-      )}
+      {note && <p className="mt-5 text-sm text-forest-500">{note}</p>}
 
       <a
         href={whatsappLink(WHATSAPP_MESSAGES.package(name, `${price} / ${usd}`))}
         target="_blank"
         rel="noopener noreferrer"
-        className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 ${
-          popular
-            ? 'bg-gold-500 text-forest-900 hover:bg-gold-400'
-            : 'bg-forest-700 text-cream hover:bg-forest-600'
-        }`}
+        className={`btn mt-8 ${popular ? 'btn-gold' : 'btn-green'}`}
       >
-        Enquire About This Package
+        Enquire about this package
       </a>
     </article>
   );
@@ -201,72 +175,64 @@ function PackageCard({ pkg }: { pkg: Package }) {
 
 export default function Pricing() {
   const [activeId, setActiveId] = useState(CATALOGS[0].id);
+  const [currency, setCurrency] = useState<Currency>(localCurrency);
   const active = CATALOGS.find((c) => c.id === activeId) ?? CATALOGS[0];
 
   return (
-    <section id="packages" className="bg-cream py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading
-          eyebrow="PACKAGES"
-          title="Transparent Pricing, Clear Deliverables"
-          subtitle="Compare monthly deliverables. PKR prices apply to clients in Pakistan; USD prices apply to clients outside Pakistan. Confirm scope, content approvals and any additional costs before booking."
-        />
+    <section id="packages" className="bg-cream pb-28 lg:pb-36">
+      <div className="shell">
+        <div className="border-t border-forest-700/15 pt-24 lg:pt-32">
+          <SectionHeading
+            title="Clear prices, clear deliverables"
+            subtitle="PKR prices apply to clients in Pakistan, USD prices to clients elsewhere. Confirm scope, content approvals and any additional costs before booking."
+          />
+        </div>
 
-        <Reveal delay={100}>
-          <div
-            className="mt-12 flex flex-wrap justify-center gap-2 rounded-3xl border border-sage-200 bg-white p-2 shadow-card sm:mx-auto sm:w-fit"
-            role="group"
-            aria-label="Service catalogs"
-          >
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-1 rounded-[1.75rem] bg-linen p-1.5 sm:flex-row sm:rounded-full" role="group" aria-label="Service catalogs">
             {CATALOGS.map((catalog) => {
               const isActive = catalog.id === activeId;
               return (
                 <button
                   key={catalog.id}
+                  type="button"
                   aria-pressed={isActive}
-                  onClick={() => setActiveId(catalog.id)}
-                  className={`rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 ${
-                    isActive
-                      ? 'bg-forest-700 text-cream shadow-elevated'
-                      : 'text-forest-800 hover:bg-sage-50 hover:text-sage-600'
-                  }`}
+                  onClick={() => { if (!isActive) morph('tabs', () => setActiveId(catalog.id)); }}
+                  className={`relative min-h-[44px] rounded-full px-5 text-[15px] font-medium ${isActive ? 'text-cream' : 'text-forest-700 hover:text-forest-900'}`}
                 >
-                  {catalog.tab}
+                  {isActive && <span data-pill="" className="absolute inset-0 rounded-full bg-forest-700" />}
+                  <span data-tab-label="" style={{ '--label': `label-${catalog.id}` } as CSSProperties} className="relative inline-block">{catalog.tab}</span>
                 </button>
               );
             })}
           </div>
-        </Reveal>
+          <div className="flex rounded-full bg-linen p-1.5" role="group" aria-label="Currency">
+            {(['PKR', 'USD'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={currency === code}
+                onClick={() => setCurrency(code)}
+                className={`min-h-[44px] rounded-full px-5 text-[15px] font-medium transition-colors duration-300 ${currency === code ? 'bg-gold-400 text-forest-900' : 'text-forest-700'}`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <Reveal delay={150}>
-          <p
-            key={`${active.id}-subtitle`}
-            className="mt-6 animate-fade-up text-center text-sm font-semibold tracking-wide text-sage-600"
-          >
-            {active.subtitle}
-          </p>
-        </Reveal>
+        <p key={`${active.id}-subtitle`} className="rise mt-10 font-serif text-2xl">{active.subtitle}</p>
 
         <div
           key={active.id}
-          className={`mt-10 grid animate-fade-up gap-6 ${
-            active.packages.length === 3 ? 'md:grid-cols-3' : 'mx-auto max-w-4xl md:grid-cols-2'
-          }`}
+          className={`mt-10 grid gap-6 lg:mt-14 ${active.packages.length === 3 ? 'lg:grid-cols-3' : 'max-w-4xl md:grid-cols-2'}`}
         >
-          {active.packages.map((pkg) => (
-            <PackageCard key={pkg.name} pkg={pkg} />
+          {active.packages.map((pkg, i) => (
+            <PackageCard key={pkg.name} pkg={pkg} currency={currency} order={i} />
           ))}
         </div>
 
-        {active.banner && (
-          <div
-            key={`${active.id}-banner`}
-            className="mx-auto mt-10 flex w-fit max-w-full animate-fade-up items-center gap-3 rounded-2xl border border-sage-200 bg-white px-6 py-4 shadow-card"
-          >
-            <Info size={18} className="shrink-0 text-gold-600" />
-            <p className="text-sm font-medium text-forest-500">{active.banner}</p>
-          </div>
-        )}
+        {active.banner && <p className="fade mt-12 max-w-2xl text-forest-500">{active.banner}</p>}
       </div>
     </section>
   );
